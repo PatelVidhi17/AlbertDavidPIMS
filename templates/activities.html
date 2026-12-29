@@ -1,0 +1,93 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Company Activities | Albert David PIMS{% endblock %}
+
+{% block content %}
+
+<!-- Activities Hero -->
+<section class="py-5 text-white text-center"
+         style="background: linear-gradient(135deg, #102b50, #087c83);">
+    <div class="container py-4">
+        <span class="badge bg-light text-dark mb-3">
+            ALBERT DAVID
+        </span>
+        <h1 class="display-5 fw-bold">Our Company Activities</h1>
+        <p class="lead mt-3">
+            Explore our pharmaceutical, healthcare and business activities.
+        </p>
+    </div>
+</section>
+
+<!-- Activities Section -->
+<section class="py-5">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <h2 class="fw-bold">What We Do</h2>
+            <p class="text-muted">
+                An overview of our key areas of company activity.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Healthcare Services -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm p-4">
+                    <div class="fs-1 text-success mb-3">
+                        <i class="bi bi-heart-pulse"></i>
+                    </div>
+                    <h5 class="fw-bold">Healthcare Services</h5>
+                    <p class="text-muted">
+                        Explore healthcare-related services and
+                        pharmaceutical information.
+                    </p>
+                    <a href="{% url 'services' %}"
+                       class="btn btn-outline-success mt-auto">
+                        View Services
+                    </a>
+                </div>
+            </div>
+
+            <!-- Company Information -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm p-4">
+                    <div class="fs-1 text-primary mb-3">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <h5 class="fw-bold">Company Information</h5>
+                    <p class="text-muted">
+                        Learn about the company, its background,
+                        vision and business information.
+                    </p>
+                    <a href="{% url 'about' %}"
+                       class="btn btn-outline-primary mt-auto">
+                        About Company
+                    </a>
+                </div>
+            </div>
+
+            <!-- Communication -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm p-4">
+                    <div class="fs-1 text-info mb-3">
+                        <i class="bi bi-chat-square-text"></i>
+                    </div>
+                    <h5 class="fw-bold">Communication & Support</h5>
+                    <p class="text-muted">
+                        Connect with the company for general
+                        information and communication.
+                    </p>
+                    <a href="{% url 'contact' %}"
+                       class="btn btn-outline-info mt-auto">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
