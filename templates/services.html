@@ -1,0 +1,189 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Services | Albert David Pharmaceuticals{% endblock %}
+
+{% block content %}
+
+<style>
+.services-section {
+    padding: 60px 0;
+}
+
+.services-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.services-heading h2 {
+    color: #173b65;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.services-heading p {
+    color: #666;
+    max-width: 700px;
+    margin: auto;
+}
+
+.service-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px 22px;
+    height: 100%;
+    text-align: center;
+    border: 1px solid #e8edf3;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    transition: 0.3s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.10);
+}
+
+.service-icon {
+    font-size: 38px;
+    margin-bottom: 18px;
+}
+
+.service-card h4 {
+    color: #173b65;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.service-card p {
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+.services-cta {
+    background: #173b65;
+    color: white;
+    padding: 35px 20px;
+    border-radius: 12px;
+    text-align: center;
+    margin-top: 45px;
+}
+
+.services-cta h3 {
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.services-cta p {
+    margin-bottom: 20px;
+}
+
+.services-cta a {
+    display: inline-block;
+    background: white;
+    color: #173b65;
+    padding: 10px 24px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.services-cta a:hover {
+    background: #e9eef5;
+}
+</style>
+
+<section class="services-section">
+    <div class="container">
+
+        <div class="services-heading">
+            <h2>Our Services</h2>
+            <p>
+                Explore the information and facilities available through
+                the Albert David Pharmaceutical Information and
+                Management System.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="service-card">
+                    <div class="service-icon">💊</div>
+                    <h4>Pharmaceutical Information</h4>
+                    <p>
+                        Explore general pharmaceutical information
+                        presented through the platform.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="service-card">
+                    <div class="service-icon">🏥</div>
+                    <h4>Healthcare Information</h4>
+                    <p>
+                        Access general healthcare and pharmaceutical
+                        information available through the platform.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="service-card">
+                    <div class="service-icon">🏢</div>
+                    <h4>Company Information</h4>
+                    <p>
+                        Learn about the company, its background,
+                        and its activities through the website.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h4>Digital Accessibility</h4>
+                    <p>
+                        Browse the website using desktop, tablet,
+                        and mobile devices with a responsive layout.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="service-card">
+                    <div class="service-icon">📚</div>
+                    <h4>Information Resources</h4>
+                    <p>
+                        Find organized company and healthcare-related
+                        information in one place.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-lg-4">
+                <div class="service-card">
+                    <div class="service-icon">🤝</div>
+                    <h4>Communication & Support</h4>
+                    <p>
+                        Use the contact page to reach out for
+                        general information and assistance.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="services-cta">
+            <h3>Need More Information?</h3>
+            <p>
+                Visit our contact page to get in touch with us.
+            </p>
+            <a href="{% url 'contact' %}">Contact Us</a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

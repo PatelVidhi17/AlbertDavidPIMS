@@ -1,0 +1,818 @@
+
+{% extends 'admin_base.html' %}
+
+{% block title %}Manage Products | Albert David PIMS{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid px-4 py-4 product-management-page">
+
+    <!-- PAGE HEADER -->
+    <div class="product-page-header mb-4">
+        <div>
+            <div class="product-heading-label">
+                <i class="bi bi-grid-fill me-2"></i>PRODUCT CATALOGUE
+            </div>
+            <h2>Product Management</h2>
+            <p>Manage, monitor and maintain your pharmaceutical product catalogue.</p>
+        </div>
+
+        <a href="{% url 'add_product' %}" class="add-product-btn">
+            <i class="bi bi-plus-lg me-2"></i>Add New Product
+        </a>
+    </div>
+
+    <!-- MESSAGES -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show shadow-sm" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- STATISTICS CARDS -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-4">
+            <div class="product-stat-card total-stat">
+                <div class="stat-details">
+                    <span>Total Products</span>
+                    <h2>{{ total_products }}</h2>
+                    <small>Products in catalogue</small>
+                </div>
+                <div class="stat-icon">
+                    <i class="bi bi-capsule-pill"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="product-stat-card active-stat">
+                <div class="stat-details">
+                    <span>Active Products</span>
+                    <h2>{{ active_products }}</h2>
+                    <small>Currently active products</small>
+                </div>
+                <div class="stat-icon">
+                    <i class="bi bi-check-circle-fill"></i>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="product-stat-card inactive-stat">
+                <div class="stat-details">
+                    <span>Inactive Products</span>
+                    <h2>{{ inactive_products }}</h2>
+                    <small>Currently inactive products</small>
+                </div>
+                <div class="stat-icon">
+                    <i class="bi bi-pause-circle-fill"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- PRODUCT TABLE SECTION -->
+    <div class="product-table-card">
+
+        <div class="product-table-header">
+            <div>
+                <h5><i class="bi bi-box-seam me-2"></i>All Products</h5>
+                <p>View and manage your complete product information.</p>
+            </div>
+
+            <span class="product-count-badge">
+                <i class="bi bi-box me-1"></i>
+                {{ total_products }} Products
+            </span>
+        </div>
+
+        <!-- TABLE -->
+        <div class="table-responsive">
+
+            <table class="table product-admin-table align-middle mb-0">
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>PRODUCT DETAILS</th>
+                        <th>CATEGORY</th>
+                        <th>DOSAGE FORM</th>
+                        <th>STATUS</th>
+                        <th class="text-center">ACTIONS</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for product in products %}
+
+                    <tr>
+                        <td>
+                            <span class="product-number">{{ forloop.counter }}</span>
+                        </td>
+
+                        <td>
+                            <div class="product-name-cell">
+                                <div class="product-small-icon">
+                                    <i class="bi bi-capsule"></i>
+                                </div>
+                                <div>
+                                    <strong>{{ product.name }}</strong>
+                                    <small>Product ID: #{{ product.id }}</small>
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="product-category-badge">
+                                {{ product.category }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="dosage-text">
+                                <i class="bi bi-prescription2 me-1"></i>
+                                {{ product.dosage_form|default:"Not specified" }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if product.is_active %}
+                                <span class="product-status active">
+                                    <span class="status-dot"></span>
+                                    Active
+                                </span>
+                            {% else %}
+                                <span class="product-status inactive">
+                                    <span class="status-dot"></span>
+                                    Inactive
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+                            <div class="product-action-buttons">
+
+                                <!-- EDIT -->
+                                <a href="{% url 'edit_product' product.id %}"
+                                   class="product-edit-btn"
+                                   title="Edit Product">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+
+                                <!-- DELETE -->
+                                <form method="POST"
+                                      action="{% url 'delete_product' product.id %}"
+                                      onsubmit="return confirm('Are you sure you want to delete {{ product.name|escapejs }}?');">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="product-delete-btn"
+                                            title="Delete Product">
+                                        <i class="bi bi-trash3"></i>
+                                    </button>
+                                </form>
+
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="6">
+                            <div class="product-empty-state">
+                                <div class="empty-icon">
+                                    <i class="bi bi-inbox"></i>
+                                </div>
+                                <h5>No Products Available</h5>
+                                <p>Start building your catalogue by adding your first product.</p>
+                                <a href="{% url 'add_product' %}" class="add-product-btn">
+                                    <i class="bi bi-plus-lg me-2"></i>Add Product
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <!-- TABLE FOOTER -->
+        <div class="product-table-footer">
+            <span>
+                <i class="bi bi-info-circle me-1"></i>
+                Showing {{ products|length }} product(s) on this page.
+            </span>
+            <span>Albert David PIMS</span>
+        </div>
+
+    </div>
+
+</div>
+
+<style>
+
+
+/* ==========================================
+   ALBERT DAVID PIMS - PRODUCT MANAGEMENT
+   COMPLETE PREMIUM CSS
+========================================== */
+
+/* PAGE BACKGROUND */
+.product-management-page {
+    background: #f5f7fb;
+    min-height: 100vh;
+}
+
+/* ==========================================
+   1. PAGE HEADER
+========================================== */
+
+.product-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    padding: 30px;
+    background: linear-gradient(120deg, #122744, #244d7c);
+    border-radius: 18px;
+    color: white;
+    box-shadow: 0 8px 25px rgba(18, 39, 68, 0.15);
+}
+
+.product-heading-label {
+    color: #a9c9f5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.product-page-header h2 {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.product-page-header p {
+    color: #d2deed;
+    font-size: 13px;
+    margin: 0;
+}
+
+.add-product-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: #1d4e89;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 13px 20px;
+    border-radius: 10px;
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.add-product-btn:hover {
+    background: #eaf2ff;
+    color: #12365e;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* ==========================================
+   2. STATISTICS CARDS
+========================================== */
+
+.product-stat-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px;
+    min-height: 150px;
+    background: #ffffff;
+    border-radius: 16px;
+    border: 1px solid #e9eef5;
+    box-shadow: 0 4px 16px rgba(30, 50, 90, 0.05);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(30, 50, 90, 0.12);
+}
+
+.product-stat-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    border-radius: 5px;
+}
+
+.total-stat::before {
+    background: #2563eb;
+}
+
+.active-stat::before {
+    background: #16a05a;
+}
+
+.inactive-stat::before {
+    background: #8994a5;
+}
+
+.stat-details span {
+    color: #6d7c91;
+    font-size: 13px;
+    font-weight: 650;
+}
+
+.stat-details h2 {
+    font-size: 32px;
+    font-weight: 800;
+    margin: 9px 0 4px;
+}
+
+.stat-details small {
+    color: #98a3b3;
+    font-size: 11px;
+}
+
+.stat-icon {
+    width: 58px;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    font-size: 26px;
+    transition: 0.3s ease;
+}
+
+.product-stat-card:hover .stat-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.total-stat .stat-icon {
+    color: #2563eb;
+    background: #eaf1ff;
+}
+
+.total-stat h2 {
+    color: #2563eb;
+}
+
+.active-stat .stat-icon {
+    color: #16a05a;
+    background: #e6f8ee;
+}
+
+.active-stat h2 {
+    color: #16a05a;
+}
+
+.inactive-stat .stat-icon {
+    color: #8994a5;
+    background: #edf0f4;
+}
+
+.inactive-stat h2 {
+    color: #8994a5;
+}
+
+/* ==========================================
+   3. PRODUCT TABLE MAIN CARD
+========================================== */
+
+.product-table-card {
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 28px rgba(20, 45, 80, 0.07);
+}
+
+/* TABLE HEADER */
+
+.product-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 25px 28px;
+    background: linear-gradient(120deg, #ffffff, #f5f8ff);
+    border-bottom: 1px solid #e8edf5;
+}
+
+.product-table-header h5 {
+    color: #172d4b;
+    font-size: 19px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.product-table-header h5 i {
+    color: #2563eb;
+}
+
+.product-table-header p {
+    color: #8996aa;
+    font-size: 12px;
+    margin: 0;
+}
+
+.product-count-badge {
+    background: #e8f0ff;
+    color: #2563eb;
+    border: 1px solid #d6e4ff;
+    padding: 10px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+/* ==========================================
+   4. PREMIUM TABLE DESIGN
+========================================== */
+
+.product-admin-table {
+    min-width: 900px;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 0;
+}
+
+.product-admin-table thead th {
+    background: #edf3fb;
+    color: #435875;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    padding: 19px 20px;
+    border-bottom: 1px solid #dfe7f2;
+    white-space: nowrap;
+}
+
+.product-admin-table tbody td {
+    padding: 19px 20px;
+    vertical-align: middle;
+    border-bottom: 1px solid #edf1f6;
+    color: #52627a;
+    font-size: 12px;
+    background: #ffffff;
+}
+
+.product-admin-table tbody tr {
+    transition: background 0.25s ease;
+}
+
+.product-admin-table tbody tr:hover td {
+    background: #f5f8ff;
+}
+
+.product-admin-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ==========================================
+   5. PRODUCT NUMBER
+========================================== */
+
+.product-number {
+    width: 34px;
+    height: 34px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    background: #edf3ff;
+    color: #3568c5;
+    border: 1px solid #dce7ff;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+/* ==========================================
+   6. PRODUCT NAME AND ICON
+========================================== */
+
+.product-name-cell {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 210px;
+}
+
+.product-small-icon {
+    width: 46px;
+    height: 46px;
+    min-width: 46px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #e8f0ff, #dce9ff);
+    color: #2864c7;
+    border: 1px solid #d8e5ff;
+    border-radius: 13px;
+    font-size: 21px;
+    box-shadow: 0 3px 9px rgba(37, 99, 235, 0.08);
+}
+
+.product-name-cell strong {
+    display: block;
+    color: #1d3555;
+    font-size: 13px;
+    font-weight: 750;
+    margin-bottom: 5px;
+}
+
+.product-name-cell small {
+    display: block;
+    color: #98a4b5;
+    font-size: 10px;
+}
+
+/* ==========================================
+   7. PRODUCT CATEGORY
+========================================== */
+
+.product-category-badge {
+    display: inline-block;
+    background: #f0edff;
+    color: #7052bc;
+    border: 1px solid #e3dcff;
+    padding: 8px 12px;
+    border-radius: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   8. DOSAGE FORM
+========================================== */
+
+.dosage-text {
+    display: inline-block;
+    color: #526a86;
+    background: #f2f7fb;
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   9. PRODUCT STATUS
+========================================== */
+
+.product-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 13px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.product-status.active {
+    background: #e4f8ed;
+    color: #14864b;
+    border: 1px solid #c9efd9;
+}
+
+.product-status.inactive {
+    background: #f0f2f5;
+    color: #7a8494;
+    border: 1px solid #e0e4e9;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* ==========================================
+   10. EDIT AND DELETE BUTTONS
+========================================== */
+
+.product-action-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.product-action-buttons form {
+    margin: 0;
+}
+
+.product-edit-btn,
+.product-delete-btn {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 11px;
+    font-size: 15px;
+    transition: all 0.25s ease;
+}
+
+.product-edit-btn {
+    background: #eaf2ff;
+    color: #2563eb;
+    border: 1px solid #d6e5ff;
+    text-decoration: none;
+}
+
+.product-edit-btn:hover {
+    background: #2563eb;
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(37, 99, 235, 0.2);
+}
+
+.product-delete-btn {
+    background: #fff0f0;
+    color: #dc4545;
+    border: 1px solid #ffdddd;
+    cursor: pointer;
+}
+
+.product-delete-btn:hover {
+    background: #dc4545;
+    color: #ffffff;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 12px rgba(220, 69, 69, 0.2);
+}
+
+/* ==========================================
+   11. EMPTY PRODUCT STATE
+========================================== */
+
+.product-empty-state {
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.empty-icon {
+    width: 75px;
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 18px;
+    background: #edf3ff;
+    color: #4778d7;
+    border-radius: 20px;
+    font-size: 32px;
+}
+
+.product-empty-state h5 {
+    color: #1d3555;
+    font-weight: 800;
+}
+
+.product-empty-state p {
+    color: #8995a6;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+/* ==========================================
+   12. TABLE FOOTER
+========================================== */
+
+.product-table-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 17px 25px;
+    background: #f7f9fc;
+    border-top: 1px solid #e8edf5;
+    color: #8492a6;
+    font-size: 11px;
+}
+
+/* ==========================================
+   13. ALERT MESSAGES
+========================================== */
+
+.product-management-page .alert {
+    border: none;
+    border-radius: 12px;
+    padding: 15px 18px;
+    font-size: 13px;
+    box-shadow: 0 3px 12px rgba(30, 50, 90, 0.05);
+}
+
+/* ==========================================
+   14. RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 992px) {
+    .product-stat-card {
+        padding: 20px;
+    }
+
+    .product-admin-table {
+        min-width: 850px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .product-management-page {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+    }
+
+    .product-page-header {
+        padding: 23px 20px;
+    }
+
+    .product-page-header h2 {
+        font-size: 23px;
+    }
+
+    .product-page-header p {
+        font-size: 12px;
+    }
+
+    .product-table-header {
+        padding: 20px;
+    }
+
+    .product-admin-table thead th {
+        padding: 15px;
+    }
+
+    .product-admin-table tbody td {
+        padding: 15px;
+    }
+
+    .product-table-footer {
+        padding: 15px 18px;
+    }
+}
+
+@media (max-width: 576px) {
+
+    .product-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .product-page-header .add-product-btn {
+        width: 100%;
+    }
+
+    .product-stat-card {
+        min-height: 125px;
+    }
+
+    .product-table-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .product-table-footer {
+        flex-direction: column;
+    }
+}
+
+/* ==========================================
+   END OF PRODUCT MANAGEMENT CSS
+========================================== */
+
+</style>
+
+{% endblock %}

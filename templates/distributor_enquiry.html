@@ -1,0 +1,156 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Distributor Enquiry | Albert David PIMS{% endblock %}
+
+{% block content %}
+
+<section class="de-hero">
+    <div class="container">
+        <span>BUSINESS PARTNERSHIP</span>
+        <h1>Distributor Enquiry</h1>
+        <p>Connect with Albert David and share your business requirements with us.</p>
+    </div>
+</section>
+
+<section class="de-section">
+    <div class="container">
+        <div class="row g-5">
+
+            <!-- Information -->
+            <div class="col-lg-4">
+                <div class="de-info">
+                    <span class="de-tag">LET'S CONNECT</span>
+                    <h2>Let's Build a Stronger Business Connection.</h2>
+
+                    <p>
+                        Interested in connecting with Albert David?
+                        Fill out the enquiry form with your business details.
+                        Our team can review your submitted information.
+                    </p>
+
+                    <div class="de-info-item">
+                        <i class="bi bi-building"></i>
+                        <div>
+                            <h5>Company Information</h5>
+                            <p>Share your company and business details.</p>
+                        </div>
+                    </div>
+
+                    <div class="de-info-item">
+                        <i class="bi bi-person-lines-fill"></i>
+                        <div>
+                            <h5>Contact Information</h5>
+                            <p>Provide your contact details for communication.</p>
+                        </div>
+                    </div>
+
+                    <div class="de-info-item">
+                        <i class="bi bi-chat-square-text"></i>
+                        <div>
+                            <h5>Business Enquiry</h5>
+                            <p>Tell us about your business requirements.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="col-lg-8">
+                <div class="de-form-card">
+
+                    <div class="de-form-heading">
+                        <h3>Submit Your Enquiry</h3>
+                        <p>Please complete the details below.</p>
+                    </div>
+
+                    <form method="POST" action="{% url 'distributor_enquiry' %}">
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-success alert-dismissible fade show">
+                                    {{ message }}
+                                    <button type="button" class="btn-close"
+                                            data-bs-dismiss="alert"></button>
+                                    </div>
+                            {% endfor %}
+                        {% endif %}
+                        {% csrf_token %}
+
+                        {% if form.errors %}
+                            <div class="alert alert-danger">
+                                Please correct the errors below.
+                            </div>
+                        {% endif %}
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label>Company Name *</label>
+                                {{ form.company_name }}
+                                {{ form.company_name.errors }}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Contact Person *</label>
+                                {{ form.contact_person }}
+                                {{ form.contact_person.errors }}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Email Address *</label>
+                                {{ form.email }}
+                                {{ form.email.errors }}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Phone Number *</label>
+                                {{ form.phone }}
+                                {{ form.phone.errors }}
+                            </div>
+
+                            <div class="col-12">
+                                <label>Business Address *</label>
+                                {{ form.business_address }}
+                                {{ form.business_address.errors }}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>City *</label>
+                                {{ form.city }}
+                                {{ form.city.errors }}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>State *</label>
+                                {{ form.state }}
+                                {{ form.state.errors }}
+                            </div>
+
+                            <div class="col-12">
+                                <label>Business Enquiry Message *</label>
+                                {{ form.message }}
+                                {{ form.message.errors }}
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="de-submit-btn">
+                            Submit Enquiry
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+
+                        <p class="de-note">
+                            <i class="bi bi-shield-check"></i>
+                            Your submitted details will be stored for enquiry management.
+                        </p>
+
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

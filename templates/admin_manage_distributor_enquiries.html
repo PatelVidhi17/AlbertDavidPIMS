@@ -1,0 +1,1078 @@
+
+{% extends 'admin_base.html' %}
+
+{% block title %}Distributor Enquiries | Albert David PIMS{% endblock %}
+
+{% block content %}
+
+<style>
+    :root {
+        --pims-navy: #142b4a;
+        --pims-blue: #315bd6;
+        --pims-border: #e9eef5;
+    }
+
+    .distributor-page {
+        background: #f3f6fc;
+        min-height: 100vh;
+        padding: 30px;
+    }
+
+    /* HERO HEADER */
+    .distributor-hero {
+        position: relative;
+        overflow: hidden;
+        background: linear-gradient(115deg, #142b4a 0%, #244a86 60%, #3568d4 100%);
+        border-radius: 20px;
+        padding: 30px 34px;
+        color: white;
+        margin-bottom: 27px;
+        box-shadow: 0 12px 28px rgba(31, 65, 125, .18);
+    }
+
+    .distributor-hero::before,
+    .distributor-hero::after {
+        content: "";
+        position: absolute;
+        border: 1px solid rgba(255,255,255,.12);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .distributor-hero::before {
+        width: 270px;
+        height: 270px;
+        right: 5%;
+        top: -150px;
+    }
+
+    .distributor-hero::after {
+        width: 190px;
+        height: 190px;
+        right: 17%;
+        bottom: -145px;
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .hero-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: rgba(255,255,255,.13);
+        padding: 7px 12px;
+        border-radius: 30px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin-bottom: 13px;
+    }
+
+    .distributor-hero h2 {
+        font-size: 27px;
+        font-weight: 800;
+        margin-bottom: 8px;
+    }
+
+    .distributor-hero p {
+        color: rgba(255,255,255,.75);
+        margin: 0;
+        font-size: 13px;
+    }
+
+    .hero-icon {
+        width: 83px;
+        height: 83px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(255,255,255,.13);
+        border: 1px solid rgba(255,255,255,.2);
+        border-radius: 23px;
+        font-size: 37px;
+        color: white;
+    }
+
+    /* STATISTICS */
+    .stats-grid {
+        margin-bottom: 28px;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid var(--pims-border);
+        border-radius: 17px;
+        padding: 21px;
+        height: 100%;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 5px 20px rgba(32, 55, 95, .045);
+        transition: all .25s ease;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 13px 27px rgba(32, 55, 95, .10);
+    }
+
+    .stat-card::after {
+        content: "";
+        position: absolute;
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        right: -37px;
+        bottom: -45px;
+        background: var(--soft);
+        opacity: .65;
+    }
+
+    .stat-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+    }
+
+    .stat-icon {
+        width: 47px;
+        height: 47px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 14px;
+        font-size: 22px;
+        background: var(--soft);
+        color: var(--accent);
+    }
+
+    .stat-trend {
+        color: #a0aabc;
+        font-size: 11px;
+        font-weight: 650;
+    }
+
+    .stat-label {
+        color: #8996a9;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: .7px;
+    }
+
+    .stat-number {
+        color: #1c3150;
+        font-size: 29px;
+        font-weight: 800;
+        margin: 4px 0 0;
+    }
+
+    .stat-total {
+        --accent: #315bd6;
+        --soft: #edf2ff;
+    }
+
+    .stat-pending {
+        --accent: #db941b;
+        --soft: #fff4df;
+    }
+
+    .stat-reviewed {
+        --accent: #1388bd;
+        --soft: #e6f6ff;
+    }
+
+    .stat-approved {
+        --accent: #24985b;
+        --soft: #e7f8ee;
+    }
+
+    .stat-rejected {
+        --accent: #df4b5a;
+        --soft: #fff0f1;
+    }
+
+    /* MAIN PANEL */
+    .enquiry-panel {
+        background: white;
+        border: 1px solid var(--pims-border);
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 6px 24px rgba(32, 55, 95, .045);
+    }
+
+    .panel-header {
+        padding: 23px 25px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .panel-heading {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+    }
+
+    .panel-heading-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        background: #edf2ff;
+        color: #315bd6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+    }
+
+    .panel-header h5 {
+        color: #1b3151;
+        font-weight: 800;
+        margin: 0 0 4px;
+        font-size: 16px;
+    }
+
+    .panel-header p {
+        color: #929eb0;
+        font-size: 12px;
+        margin: 0;
+    }
+
+    .record-count {
+        background: #edf2ff;
+        color: #315bd6;
+        border: 1px solid #dfe8ff;
+        border-radius: 30px;
+        padding: 9px 15px;
+        font-size: 12px;
+        font-weight: 750;
+    }
+
+    /* TABLE */
+    .enquiry-table {
+        margin: 0;
+        min-width: 1100px;
+    }
+
+    .enquiry-table thead th {
+        background: #f7f9fd;
+        color: #7d8ba0;
+        font-size: 10px;
+        text-transform: uppercase;
+        letter-spacing: .8px;
+        font-weight: 800;
+        padding: 17px 15px;
+        border-bottom: 1px solid #e9eef5;
+        white-space: nowrap;
+    }
+
+    .enquiry-table tbody td {
+        padding: 17px 15px;
+        border-bottom: 1px solid #f0f2f7;
+        color: #526178;
+        font-size: 12px;
+        vertical-align: middle;
+    }
+
+    .enquiry-table tbody tr {
+        transition: background .2s;
+    }
+
+    .enquiry-table tbody tr:hover {
+        background: #f8faff;
+    }
+
+    .enquiry-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .row-number {
+        width: 28px;
+        height: 28px;
+        border-radius: 9px;
+        background: #f0f3f8;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #60718b;
+        font-weight: 750;
+        font-size: 11px;
+    }
+
+    .company-profile {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        min-width: 155px;
+    }
+
+    .company-avatar {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #315bd6;
+        background: #eaf0ff;
+        font-size: 14px;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    .company-name {
+        color: #203653;
+        font-size: 13px;
+        font-weight: 750;
+        margin-bottom: 3px;
+        max-width: 170px;
+        overflow-wrap: anywhere;
+    }
+
+    .company-id {
+        color: #9aa5b5;
+        font-size: 10px;
+    }
+
+    .contact-person {
+        color: #344965;
+        font-weight: 650;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .contact-info {
+        line-height: 1.9;
+        white-space: nowrap;
+    }
+
+    .contact-info i {
+        color: #8d9bb0;
+        margin-right: 6px;
+    }
+
+    .location-pill {
+        display: inline-block;
+        background: #f0f5fb;
+        color: #58708f;
+        border-radius: 7px;
+        padding: 7px 10px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .status-select {
+        min-width: 120px;
+        border-radius: 8px;
+        border: 1px solid #e7ebf2;
+        padding: 7px 24px 7px 10px;
+        font-size: 11px;
+        font-weight: 750;
+        color: #53647d;
+        background-color: #fff;
+        cursor: pointer;
+    }
+
+    .status-select:focus {
+        border-color: #8ba5ed;
+        box-shadow: 0 0 0 3px rgba(49,91,214,.10);
+    }
+
+    .date-text {
+        color: #718097;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .action-group {
+        display: flex;
+        gap: 7px;
+    }
+
+    .action-btn {
+        width: 35px;
+        height: 35px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        font-size: 14px;
+        transition: .2s;
+    }
+
+    .view-btn {
+        color: #315bd6;
+        background: #edf2ff;
+        border: 1px solid #e0e8ff;
+    }
+
+    .view-btn:hover {
+        color: white;
+        background: #315bd6;
+        transform: translateY(-2px);
+    }
+
+    .delete-btn {
+        color: #df4b5a;
+        background: #fff0f1;
+        border: 1px solid #ffe0e3;
+    }
+
+    .delete-btn:hover {
+        color: white;
+        background: #df4b5a;
+        transform: translateY(-2px);
+    }
+
+    /* EMPTY STATE */
+    .empty-state {
+        padding: 65px 20px !important;
+        text-align: center;
+    }
+
+    .empty-icon {
+        width: 75px;
+        height: 75px;
+        border-radius: 23px;
+        background: #f0f4fb;
+        color: #a4b1c4;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 16px;
+        font-size: 34px;
+    }
+
+    .empty-state h6 {
+        color: #40516b;
+        font-weight: 750;
+    }
+
+    .empty-state p {
+        color: #9aa5b5;
+        font-size: 12px;
+        margin: 5px 0 0;
+    }
+
+    /* MODAL */
+    .distributor-modal .modal-content {
+        border: none;
+        border-radius: 19px;
+        overflow: hidden;
+        box-shadow: 0 20px 65px rgba(20,43,74,.2);
+    }
+
+    .distributor-modal .modal-header {
+        padding: 24px 27px;
+        color: white;
+        background: linear-gradient(115deg, #142b4a, #315bd6);
+        border: none;
+    }
+
+    .modal-title-icon {
+        width: 43px;
+        height: 43px;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        border-radius: 12px;
+        background: rgba(255,255,255,.15);
+        margin-right: 12px;
+        font-size: 20px;
+    }
+
+    .distributor-modal .modal-body {
+        padding: 27px;
+        background: #fff;
+    }
+
+    .modal-section-title {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        color: #315bd6;
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: .7px;
+        text-transform: uppercase;
+        border-bottom: 1px solid #edf0f5;
+        padding-bottom: 12px;
+        margin-bottom: 20px;
+    }
+
+    .detail-box {
+        background: #f8faff;
+        border: 1px solid #edf1f7;
+        border-radius: 11px;
+        padding: 13px 15px;
+        height: 100%;
+    }
+
+    .detail-label {
+        display: block;
+        color: #91a0b3;
+        font-size: 10px;
+        font-weight: 750;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        margin-bottom: 7px;
+    }
+
+    .detail-value {
+        color: #263a57;
+        font-weight: 700;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    .message-box {
+        background: #f7f9fd;
+        border: 1px solid #e9eef5;
+        border-radius: 12px;
+        padding: 18px;
+        color: #56667d;
+        font-size: 13px;
+        line-height: 1.8;
+        overflow-wrap: anywhere;
+    }
+
+    .distributor-modal .modal-footer {
+        border-top: 1px solid #edf0f5;
+        padding: 17px 25px;
+    }
+
+    @media(max-width: 768px) {
+        .distributor-page {
+            padding: 16px 11px;
+        }
+
+        .distributor-hero {
+            padding: 24px 20px;
+        }
+
+        .distributor-hero h2 {
+            font-size: 22px;
+        }
+
+        .hero-icon {
+            width: 58px;
+            height: 58px;
+            font-size: 27px;
+            border-radius: 16px;
+        }
+
+        .stat-card {
+            padding: 17px;
+        }
+
+        .panel-header {
+            padding: 17px;
+        }
+
+        .distributor-modal .modal-body {
+            padding: 19px;
+        }
+    }
+</style>
+
+<div class="distributor-page">
+
+    <!-- PREMIUM HEADER -->
+    <div class="distributor-hero">
+        <div class="hero-content">
+
+            <div>
+                <div class="hero-label">
+                    <i class="bi bi-shield-check"></i>
+                    ALBERT DAVID PIMS
+                </div>
+
+                <h2>Distributor Enquiry Management</h2>
+
+                <p>
+                    Manage distributor partnership requests, review business
+                    information and track application status.
+                </p>
+            </div>
+
+            <div class="hero-icon">
+                <i class="bi bi-buildings"></i>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MESSAGES -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- STATISTICS -->
+    <div class="row g-3 stats-grid">
+
+        <div class="col-xl col-md-6 col-sm-6">
+            <div class="stat-card stat-total">
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        <i class="bi bi-buildings-fill"></i>
+                    </div>
+                    <span class="stat-trend">All Records</span>
+                </div>
+                <div class="stat-label">TOTAL ENQUIRIES</div>
+                <h3 class="stat-number">{{ total_enquiries }}</h3>
+            </div>
+        </div>
+
+        <div class="col-xl col-md-6 col-sm-6">
+            <div class="stat-card stat-pending">
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+                    <span class="stat-trend">Needs Attention</span>
+                </div>
+                <div class="stat-label">PENDING</div>
+                <h3 class="stat-number">{{ pending_enquiries }}</h3>
+            </div>
+        </div>
+
+        <div class="col-xl col-md-6 col-sm-6">
+            <div class="stat-card stat-reviewed">
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        <i class="bi bi-eye-fill"></i>
+                    </div>
+                    <span class="stat-trend">Under Review</span>
+                </div>
+                <div class="stat-label">REVIEWED</div>
+                <h3 class="stat-number">{{ reviewed_enquiries }}</h3>
+            </div>
+        </div>
+
+        <div class="col-xl col-md-6 col-sm-6">
+            <div class="stat-card stat-approved">
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        <i class="bi bi-check-circle-fill"></i>
+                    </div>
+                    <span class="stat-trend">Approved</span>
+                </div>
+                <div class="stat-label">APPROVED</div>
+                <h3 class="stat-number">{{ approved_enquiries }}</h3>
+            </div>
+        </div>
+
+        <div class="col-xl col-md-6 col-sm-6">
+            <div class="stat-card stat-rejected">
+                <div class="stat-top">
+                    <div class="stat-icon">
+                        <i class="bi bi-x-circle-fill"></i>
+                    </div>
+                    <span class="stat-trend">Not Approved</span>
+                </div>
+                <div class="stat-label">REJECTED</div>
+                <h3 class="stat-number">{{ rejected_enquiries }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- DISTRIBUTOR ENQUIRY TABLE -->
+    <div class="enquiry-panel">
+
+        <div class="panel-header">
+
+            <div class="panel-heading">
+                <div class="panel-heading-icon">
+                    <i class="bi bi-building-check"></i>
+                </div>
+
+                <div>
+                    <h5>Distributor Enquiry Records</h5>
+                    <p>Review company details and manage partnership enquiries.</p>
+                </div>
+            </div>
+
+            <div class="record-count">
+                <i class="bi bi-database me-1"></i>
+                {{ total_enquiries }} Total Records
+            </div>
+
+        </div>
+
+        <div class="table-responsive">
+
+            <table class="table enquiry-table align-middle">
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Company Information</th>
+                        <th>Contact Person</th>
+                        <th>Contact Details</th>
+                        <th>Location</th>
+                        <th>Status</th>
+                        <th>Submitted Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for enquiry in enquiries %}
+
+                    <tr>
+
+                        <td>
+                            <div class="row-number">{{ forloop.counter }}</div>
+                        </td>
+
+                        <td>
+                            <div class="company-profile">
+
+                                <div class="company-avatar">
+                                    {{ enquiry.company_name|first }}
+                                </div>
+
+                                <div>
+                                    <div class="company-name">
+                                        {{ enquiry.company_name }}
+                                    </div>
+
+                                    <div class="company-id">
+                                        Enquiry #{{ enquiry.id }}
+                                    </div>
+                                </div>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="contact-person">
+                                {{ enquiry.contact_person }}
+                            </div>
+                        </td>
+
+                        <td>
+                            <div class="contact-info">
+                                <div>
+                                    <i class="bi bi-envelope"></i>
+                                    {{ enquiry.email }}
+                                </div>
+
+                                <div>
+                                    <i class="bi bi-telephone"></i>
+                                    {{ enquiry.phone }}
+                                </div>
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="location-pill">
+                                <i class="bi bi-geo-alt me-1"></i>
+                                {{ enquiry.city }}, {{ enquiry.state }}
+                            </span>
+                        </td>
+
+                        <!-- UPDATE STATUS -->
+                        <td>
+                            <form method="POST"
+                                  action="{% url 'update_distributor_enquiry_status' enquiry.id %}">
+                                {% csrf_token %}
+
+                                <select name="status"
+                                        class="form-select status-select"
+                                        onchange="this.form.submit()">
+
+                                    <option value="Pending"
+                                        {% if enquiry.status == 'Pending' %}selected{% endif %}>
+                                        Pending
+                                    </option>
+
+                                    <option value="Reviewed"
+                                        {% if enquiry.status == 'Reviewed' %}selected{% endif %}>
+                                        Reviewed
+                                    </option>
+
+                                    <option value="Approved"
+                                        {% if enquiry.status == 'Approved' %}selected{% endif %}>
+                                        Approved
+                                    </option>
+
+                                    <option value="Rejected"
+                                        {% if enquiry.status == 'Rejected' %}selected{% endif %}>
+                                        Rejected
+                                    </option>
+
+                                </select>
+                            </form>
+                        </td>
+
+                        <td>
+                            <div class="date-text">
+                                <i class="bi bi-calendar3 me-1"></i>
+                                {{ enquiry.created_at|date:"d M Y" }}
+                            </div>
+                        </td>
+
+                        <!-- ACTIONS -->
+                        <td>
+                            <div class="action-group">
+
+                                <button type="button"
+                                        class="btn action-btn view-btn"
+                                        title="View Details"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#distributorModal{{ enquiry.id }}">
+                                    <i class="bi bi-eye-fill"></i>
+                                </button>
+
+                                <form method="POST"
+                                      action="{% url 'delete_distributor_enquiry' enquiry.id %}"
+                                      onsubmit="return confirm('Are you sure you want to delete this distributor enquiry? This action cannot be undone.');">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="btn action-btn delete-btn"
+                                            title="Delete Enquiry">
+                                        <i class="bi bi-trash3-fill"></i>
+                                    </button>
+
+                                </form>
+
+                            </div>
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+                        <td colspan="8" class="empty-state">
+
+                            <div class="empty-icon">
+                                <i class="bi bi-buildings"></i>
+                            </div>
+
+                            <h6>No Distributor Enquiries Found</h6>
+
+                            <p>
+                                New distributor partnership requests will appear here.
+                            </p>
+
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+
+<!-- DISTRIBUTOR DETAILS MODALS -->
+{% for enquiry in enquiries %}
+
+<div class="modal fade distributor-modal"
+     id="distributorModal{{ enquiry.id }}"
+     tabindex="-1"
+     aria-labelledby="distributorModalLabel{{ enquiry.id }}"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <div class="d-flex align-items-center">
+
+                    <span class="modal-title-icon">
+                        <i class="bi bi-building-check"></i>
+                    </span>
+
+                    <div>
+                        <h5 class="modal-title fw-bold"
+                            id="distributorModalLabel{{ enquiry.id }}">
+                            Distributor Enquiry Details
+                        </h5>
+
+                        <small class="text-white-50">
+                            Enquiry #{{ enquiry.id }}
+                        </small>
+                    </div>
+
+                </div>
+
+                <button type="button"
+                        class="btn-close btn-close-white"
+                        data-bs-dismiss="modal"></button>
+
+            </div>
+
+            <div class="modal-body">
+
+                <!-- COMPANY INFORMATION -->
+                <h6 class="modal-section-title">
+                    <i class="bi bi-building"></i>
+                    Company Information
+                </h6>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-6">
+                        <div class="detail-box">
+                            <span class="detail-label">Company Name</span>
+                            <div class="detail-value">
+                                {{ enquiry.company_name }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="detail-box">
+                            <span class="detail-label">Contact Person</span>
+                            <div class="detail-value">
+                                {{ enquiry.contact_person }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="detail-box">
+                            <span class="detail-label">Email Address</span>
+                            <div class="detail-value">
+                                {{ enquiry.email }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="detail-box">
+                            <span class="detail-label">Phone Number</span>
+                            <div class="detail-value">
+                                {{ enquiry.phone }}
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- LOCATION INFORMATION -->
+                <h6 class="modal-section-title">
+                    <i class="bi bi-geo-alt"></i>
+                    Business Location
+                </h6>
+
+                <div class="row g-3 mb-4">
+
+                    <div class="col-md-6">
+                        <div class="detail-box">
+                            <span class="detail-label">City</span>
+                            <div class="detail-value">
+                                {{ enquiry.city }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="detail-box">
+                            <span class="detail-label">State</span>
+                            <div class="detail-value">
+                                {{ enquiry.state }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="detail-box">
+                            <span class="detail-label">Business Address</span>
+                            <div class="detail-value">
+                                {{ enquiry.business_address }}
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- ENQUIRY INFORMATION -->
+                <h6 class="modal-section-title">
+                    <i class="bi bi-chat-square-text"></i>
+                    Enquiry Information
+                </h6>
+
+                <div class="row g-3">
+
+                    <div class="col-12">
+                        <span class="detail-label mb-2">Message</span>
+
+                        <div class="message-box">
+                            {{ enquiry.message|linebreaksbr }}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="detail-box">
+                            <span class="detail-label">Current Status</span>
+                            <div class="detail-value">
+                                {{ enquiry.status }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="detail-box">
+                            <span class="detail-label">Submitted Date</span>
+                            <div class="detail-value">
+                                {{ enquiry.created_at|date:"d M Y, h:i A" }}
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+
+                <button type="button"
+                        class="btn btn-secondary px-4"
+                        data-bs-dismiss="modal">
+                    <i class="bi bi-x-circle me-1"></i>
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+{% endfor %}
+
+{% endblock %}

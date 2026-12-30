@@ -1,0 +1,1015 @@
+
+{% extends 'admin_base.html' %}
+
+{% block title %}Add Product | Albert David PIMS{% endblock %}
+
+{% block content %}
+
+<div class="ap-page">
+
+    <!-- TOP HEADER -->
+    <div class="ap-topbar">
+        <div>
+            <div class="ap-eyebrow">
+                <i class="bi bi-grid-fill"></i>
+                PRODUCT MANAGEMENT
+            </div>
+            <h2>Add New Product</h2>
+            <p>Create and manage your pharmaceutical product catalogue.</p>
+        </div>
+
+        <a href="{% url 'manage_products' %}" class="ap-back">
+            <i class="bi bi-arrow-left"></i>
+            Back to Products
+        </a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="ap-layout">
+
+        <!-- LEFT INFORMATION PANEL -->
+        <aside class="ap-sidebar">
+
+            <div class="ap-sidebar-top">
+                <div class="ap-capsule-art">
+                    <i class="bi bi-capsule-pill"></i>
+                </div>
+
+                <span class="ap-mini-label">ALBERT DAVID PIMS</span>
+
+                <h3>Build Your<br>Product Catalogue</h3>
+
+                <p>
+                    Keep your pharmaceutical product information
+                    organized and accessible.
+                </p>
+            </div>
+
+            <div class="ap-sidebar-divider"></div>
+
+            <div class="ap-benefit">
+                <div class="ap-benefit-icon">
+                    <i class="bi bi-card-checklist"></i>
+                </div>
+                <div>
+                    <strong>Product Details</strong>
+                    <small>Maintain essential product information.</small>
+                </div>
+            </div>
+
+            <div class="ap-benefit">
+                <div class="ap-benefit-icon">
+                    <i class="bi bi-tags"></i>
+                </div>
+                <div>
+                    <strong>Category Management</strong>
+                    <small>Organize products by category.</small>
+                </div>
+            </div>
+
+            <div class="ap-benefit">
+                <div class="ap-benefit-icon">
+                    <i class="bi bi-globe2"></i>
+                </div>
+                <div>
+                    <strong>Official Information</strong>
+                    <small>Add verified product website links.</small>
+                </div>
+            </div>
+
+            <div class="ap-sidebar-footer">
+                <i class="bi bi-shield-check"></i>
+                Accurate information matters.
+            </div>
+
+        </aside>
+
+        <!-- RIGHT FORM PANEL -->
+        <main class="ap-form-card">
+
+            <div class="ap-form-header">
+                <div>
+                    <span class="ap-form-tag">NEW ENTRY</span>
+                    <h4>Product Information</h4>
+                    <p>Fill in the details to register a new product.</p>
+                </div>
+
+                <div class="ap-header-icon">
+                    <i class="bi bi-file-earmark-medical"></i>
+                </div>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <!-- BASIC DETAILS -->
+                <div class="ap-section">
+                    <div class="ap-section-title">
+                        <span>01</span>
+                        <div>
+                            <h6>Basic Details</h6>
+                            <p>Enter the product name and category.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label class="ap-label">
+                                Product Name <b>*</b>
+                            </label>
+                            <div class="ap-input">
+                                <i class="bi bi-capsule"></i>
+                                {{ form.name }}
+                            </div>
+                            {% for error in form.name.errors %}
+                                <small class="ap-error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="ap-label">
+                                Product Category <b>*</b>
+                            </label>
+                            <div class="ap-input">
+                                <i class="bi bi-grid"></i>
+                                {{ form.category }}
+                            </div>
+                            {% for error in form.category.errors %}
+                                <small class="ap-error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-12">
+                            <label class="ap-label">
+                                Product Description <b>*</b>
+                            </label>
+                            <div class="ap-input ap-textarea">
+                                <i class="bi bi-card-text"></i>
+                                {{ form.description }}
+                            </div>
+                            <small class="ap-hint">
+                                Add a clear and accurate description.
+                            </small>
+                            {% for error in form.description.errors %}
+                                <small class="ap-error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="ap-divider"></div>
+
+                <!-- ADDITIONAL DETAILS -->
+                <div class="ap-section">
+                    <div class="ap-section-title">
+                        <span>02</span>
+                        <div>
+                            <h6>Additional Details</h6>
+                            <p>Provide dosage and official website information.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+                            <label class="ap-label">Dosage Form</label>
+                            <div class="ap-input">
+                                <i class="bi bi-prescription2"></i>
+                                {{ form.dosage_form }}
+                            </div>
+                            {% for error in form.dosage_form.errors %}
+                                <small class="ap-error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="ap-label">Official Website URL</label>
+                            <div class="ap-input">
+                                <i class="bi bi-link-45deg"></i>
+                                {{ form.official_url }}
+                            </div>
+                            <small class="ap-hint">
+                                Use the verified official product link.
+                            </small>
+                            {% for error in form.official_url.errors %}
+                                <small class="ap-error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="ap-divider"></div>
+
+                <!-- PRODUCT IMAGE -->
+                <div class="ap-section">
+
+                    <div class="ap-section-title">
+                        <span>03</span>
+                        <div>
+                            <h6>Product Image</h6>
+                            <p>Upload an image for your product catalogue.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-3">
+
+                        <div class="col-md-7">
+                            <label class="ap-label">Upload Product Image</label>
+
+                            {{ form.image }}
+
+                            <small class="ap-hint">
+                                Supported formats: JPG, JPEG, PNG and WEBP.
+                            </small>
+
+                            {% for error in form.image.errors %}
+                                <small class="ap-error">{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                        <div class="col-md-5">
+                            <label class="ap-label">Image Preview</label>
+
+                            <div class="ap-image-preview">
+                                <img id="productImagePreview"
+                                    src=""
+                                    alt="Product Preview"
+                                    style="display:none;">
+
+                                <div id="imagePlaceholder">
+                                    <i class="bi bi-image"></i>
+                                    <span>Image preview will appear here</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="ap-divider"></div>
+
+                <!-- STATUS -->
+                <div class="ap-section">
+                    <div class="ap-section-title">
+                        <span>04</span>
+                        <div>
+                            <h6>Product Status</h6>
+                            <p>Control product visibility in the catalogue.</p>
+                        </div>
+                    </div>
+
+                    <div class="ap-status-box">
+                        <div class="ap-status-icon">
+                            <i class="bi bi-check-circle-fill"></i>
+                        </div>
+
+                        <div class="ap-status-text">
+                            <strong>Active Product</strong>
+                            <small>
+                                Show this product in the public product catalogue.
+                            </small>
+                        </div>
+
+                        <div class="ap-switch">
+                            {{ form.is_active }}
+                        </div>
+                    </div>
+
+                    {% for error in form.is_active.errors %}
+                        <small class="ap-error">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <!-- ACTION BUTTONS -->
+                <div class="ap-actions">
+                    <div class="ap-security-note">
+                        <i class="bi bi-shield-check"></i>
+                        Review information before saving.
+                    </div>
+
+                    <div class="ap-buttons">
+                        <a href="{% url 'manage_products' %}" class="ap-cancel">
+                            Cancel
+                        </a>
+
+                        <button type="submit" class="ap-save">
+                            <i class="bi bi-plus-circle"></i>
+                            Add Product
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </main>
+
+    </div>
+
+    <!-- BOTTOM NOTE -->
+    <div class="ap-bottom-note">
+        <i class="bi bi-info-circle-fill"></i>
+        <div>
+            <strong>Product Information Notice</strong>
+            <p>
+                Enter accurate, verified information. Product details should
+                be reviewed before publication.
+            </p>
+        </div>
+    </div>
+
+</div>
+
+
+<style>
+
+/* PAGE */
+.ap-page {
+    min-height: 100vh;
+    padding: 28px;
+    background: #f3f6fb;
+    color: #1c2e49;
+}
+
+/* TOP HEADER */
+.ap-topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 27px;
+}
+
+.ap-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #4778bd;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    margin-bottom: 8px;
+}
+
+.ap-topbar h2 {
+    font-size: 29px;
+    font-weight: 850;
+    color: #172d4b;
+    margin: 0 0 6px;
+    letter-spacing: -0.7px;
+}
+
+.ap-topbar p {
+    color: #8997aa;
+    font-size: 12px;
+    margin: 0;
+}
+
+.ap-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border: 1px solid #dce4ef;
+    border-radius: 10px;
+    color: #36516f;
+    background: white;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.ap-back:hover {
+    background: #183657;
+    border-color: #183657;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* MAIN LAYOUT */
+.ap-layout {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* LEFT SIDEBAR */
+.ap-sidebar {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+    padding: 28px 23px;
+    overflow: hidden;
+    border-radius: 19px;
+    background: linear-gradient(155deg, #102744 0%, #183e69 55%, #245b91 100%);
+    color: white;
+    box-shadow: 0 12px 28px rgba(20, 49, 83, .15);
+}
+
+.ap-sidebar::before {
+    content: "";
+    position: absolute;
+    width: 210px;
+    height: 210px;
+    right: -105px;
+    top: -75px;
+    border-radius: 50%;
+    background: rgba(255,255,255,.055);
+}
+
+.ap-sidebar::after {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    right: -75px;
+    bottom: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.09);
+}
+
+.ap-sidebar-top,
+.ap-benefit,
+.ap-sidebar-footer,
+.ap-sidebar-divider {
+    position: relative;
+    z-index: 1;
+}
+
+.ap-capsule-art {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 67px;
+    height: 67px;
+    margin-bottom: 25px;
+    border-radius: 19px;
+    color: white;
+    font-size: 33px;
+    background: linear-gradient(135deg, #4b91e5, #2860a8);
+    box-shadow: 0 9px 22px rgba(0,0,0,.18);
+}
+
+.ap-mini-label {
+    color: #9fc8f7;
+    font-size: 9px;
+    letter-spacing: 2px;
+    font-weight: 800;
+}
+
+.ap-sidebar h3 {
+    font-size: 24px;
+    font-weight: 850;
+    line-height: 1.3;
+    margin: 12px 0;
+    color: white;
+}
+
+.ap-sidebar-top p {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #bdcde0;
+    margin: 0;
+}
+
+.ap-sidebar-divider {
+    height: 1px;
+    background: rgba(255,255,255,.13);
+    margin: 27px 0;
+}
+
+.ap-benefit {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    margin-bottom: 23px;
+}
+
+.ap-benefit-icon {
+    flex-shrink: 0;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 11px;
+    color: #b6d5ff;
+    background: rgba(255,255,255,.11);
+    font-size: 16px;
+}
+
+.ap-benefit strong {
+    display: block;
+    font-size: 11px;
+    color: white;
+    margin-bottom: 5px;
+}
+
+.ap-benefit small {
+    display: block;
+    font-size: 9px;
+    line-height: 1.6;
+    color: #b6c9df;
+}
+
+.ap-sidebar-footer {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,.13);
+    color: #b7d9fa;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+/* FORM CARD */
+.ap-form-card {
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 19px;
+    padding: 27px 30px;
+    box-shadow: 0 7px 25px rgba(29, 53, 86, .055);
+}
+
+/* FORM HEADER */
+.ap-form-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 28px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.ap-form-tag {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: #eaf2ff;
+    color: #326ac0;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1px;
+    margin-bottom: 9px;
+}
+
+.ap-form-header h4 {
+    color: #1b3453;
+    font-size: 19px;
+    font-weight: 850;
+    margin: 0 0 5px;
+}
+
+.ap-form-header p {
+    color: #94a0b0;
+    font-size: 11px;
+    margin: 0;
+}
+
+.ap-header-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 14px;
+    background: #f0f5ff;
+    color: #3477d2;
+    font-size: 23px;
+}
+
+/* SECTIONS */
+.ap-section {
+    margin-bottom: 5px;
+}
+
+.ap-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 21px;
+}
+
+.ap-section-title > span {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #edf3ff;
+    color: #3473cb;
+    font-size: 11px;
+    font-weight: 850;
+}
+
+.ap-section-title h6 {
+    font-size: 13px;
+    font-weight: 850;
+    color: #263c59;
+    margin: 0 0 4px;
+}
+
+.ap-section-title p {
+    font-size: 10px;
+    color: #9aa6b5;
+    margin: 0;
+}
+
+/* LABELS */
+.ap-label {
+    display: block;
+    font-size: 11px;
+    font-weight: 750;
+    color: #40536e;
+    margin-bottom: 9px;
+}
+
+.ap-label b {
+    color: #e34f5c;
+}
+
+/* INPUTS */
+.ap-input {
+    position: relative;
+}
+
+.ap-input > i {
+    position: absolute;
+    top: 50%;
+    left: 14px;
+    transform: translateY(-50%);
+    z-index: 2;
+    color: #8ba0bd;
+    font-size: 15px;
+    pointer-events: none;
+}
+
+.ap-input input,
+.ap-input select,
+.ap-input textarea {
+    width: 100%;
+    min-height: 47px;
+    padding: 12px 14px 12px 41px;
+    background: #f9fbfe;
+    border: 1px solid #e2e9f2;
+    border-radius: 9px;
+    color: #344963;
+    font-size: 11px;
+    outline: none;
+    transition: .25s;
+}
+
+.ap-input input:focus,
+.ap-input select:focus,
+.ap-input textarea:focus {
+    background: white;
+    border-color: #4785df;
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, .09);
+}
+
+.ap-input input::placeholder,
+.ap-input textarea::placeholder {
+    color: #aab5c3;
+}
+
+.ap-textarea > i {
+    top: 17px;
+    transform: none;
+}
+
+.ap-input textarea {
+    min-height: 115px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.ap-hint {
+    display: block;
+    margin-top: 6px;
+    color: #9ba7b7;
+    font-size: 9px;
+}
+
+.ap-error {
+    display: block;
+    margin-top: 6px;
+    color: #dc3545;
+    font-size: 10px;
+    font-weight: 650;
+}
+
+/* DIVIDER */
+.ap-divider {
+    height: 1px;
+    background: #edf0f5;
+    margin: 26px 0;
+}
+
+/* STATUS BOX */
+.ap-status-box {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px 18px;
+    border: 1px solid #e0ebf8;
+    border-radius: 12px;
+    background: linear-gradient(110deg, #f4f8ff, #f8fbff);
+    transition: .25s;
+}
+
+.ap-status-box:hover {
+    border-color: #bdd4f5;
+    transform: translateY(-2px);
+}
+
+.ap-status-icon {
+    width: 41px;
+    height: 41px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #e1f7eb;
+    color: #17a45c;
+    font-size: 19px;
+}
+
+.ap-status-text {
+    flex: 1;
+}
+
+.ap-status-text strong {
+    display: block;
+    font-size: 11px;
+    color: #2c4562;
+    margin-bottom: 4px;
+}
+
+.ap-status-text small {
+    display: block;
+    color: #8c9bad;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.ap-switch input {
+    width: 42px !important;
+    height: 22px !important;
+    cursor: pointer;
+    accent-color: #159b58;
+}
+
+/* ACTIONS */
+.ap-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding-top: 23px;
+    margin-top: 27px;
+    border-top: 1px solid #edf0f5;
+}
+
+.ap-security-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #8998aa;
+    font-size: 9px;
+}
+
+.ap-security-note i {
+    color: #20a16a;
+    font-size: 16px;
+}
+
+.ap-buttons {
+    display: flex;
+    gap: 9px;
+}
+
+.ap-cancel,
+.ap-save {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 19px;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 750;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.ap-cancel {
+    color: #63738a;
+    background: #f3f5f8;
+    border: 1px solid #e5eaf0;
+}
+
+.ap-cancel:hover {
+    color: #263c59;
+    background: #e7ecf3;
+}
+
+.ap-save {
+    color: white;
+    background: linear-gradient(120deg, #3479db, #2456b4);
+    border: none;
+    box-shadow: 0 5px 13px rgba(45, 105, 195, .2);
+    cursor: pointer;
+}
+
+.ap-save:hover {
+    color: white;
+    background: linear-gradient(120deg, #2868c8, #183f91);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(45, 105, 195, .28);
+}
+
+/* BOTTOM NOTE */
+.ap-bottom-note {
+    display: flex;
+    gap: 13px;
+    align-items: flex-start;
+    padding: 17px 20px;
+    margin-top: 22px;
+    border: 1px solid #dceaff;
+    border-radius: 12px;
+    background: #edf5ff;
+}
+
+.ap-bottom-note > i {
+    color: #3478ca;
+    font-size: 19px;
+}
+
+.ap-bottom-note strong {
+    color: #2b507b;
+    font-size: 11px;
+}
+
+.ap-bottom-note p {
+    color: #7890aa;
+    font-size: 10px;
+    line-height: 1.6;
+    margin: 5px 0 0;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1050px) {
+    .ap-layout {
+        grid-template-columns: 220px minmax(0, 1fr);
+    }
+
+    .ap-form-card {
+        padding: 23px 20px;
+    }
+}
+
+@media (max-width: 768px) {
+    .ap-page {
+        padding: 18px 13px;
+    }
+
+    .ap-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .ap-sidebar {
+        min-height: auto;
+    }
+
+    .ap-sidebar-footer {
+        margin-top: 10px;
+    }
+
+    .ap-topbar h2 {
+        font-size: 24px;
+    }
+
+    .ap-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .ap-buttons {
+        width: 100%;
+    }
+
+    .ap-cancel,
+    .ap-save {
+        flex: 1;
+    }
+}
+
+@media (max-width: 480px) {
+    .ap-topbar {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .ap-back {
+        justify-content: center;
+    }
+
+    .ap-form-card {
+        padding: 20px 15px;
+    }
+
+    .ap-form-header h4 {
+        font-size: 17px;
+    }
+
+    .ap-security-note {
+        line-height: 1.5;
+    }
+}
+
+/* PRODUCT IMAGE UPLOAD */
+
+.ap-image-preview {
+    width: 100%;
+    height: 155px;
+    border: 1px dashed #b8c9df;
+    border-radius: 12px;
+    background: #f7faff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 10px;
+}
+
+.ap-image-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+#imagePlaceholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    color: #91a2b8;
+    font-size: 11px;
+}
+
+#imagePlaceholder i {
+    font-size: 32px;
+    color: #6d91c1;
+}
+
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    const imageInput = document.getElementById('id_image');
+    const preview = document.getElementById('productImagePreview');
+    const placeholder = document.getElementById('imagePlaceholder');
+
+    if (imageInput) {
+        imageInput.addEventListener('change', function () {
+
+            const file = this.files[0];
+
+            if (file) {
+                if (!file.type.startsWith('image/')) {
+                    alert('Please select a valid image file.');
+                    this.value = '';
+                    preview.style.display = 'none';
+                    placeholder.style.display = 'flex';
+                    return;
+                }
+
+                preview.src = URL.createObjectURL(file);
+                preview.style.display = 'block';
+                placeholder.style.display = 'none';
+            }
+        });
+    }
+
+});
+</script>
+
+{% endblock %}

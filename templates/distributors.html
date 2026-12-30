@@ -1,0 +1,805 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Distributors | Albert David PIMS{% endblock %}
+
+{% block content %}
+{% if messages %}
+    <div class="container mt-3">
+        {% for message in messages %}
+            <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    </div>
+{% endif %}
+
+<style>
+/* ==============================
+   DISTRIBUTOR HERO
+============================== */
+.dist-hero {
+    padding: 75px 0;
+    background: linear-gradient(135deg, #f1f7fc, #eaf2fb);
+    overflow: hidden;
+}
+
+.dist-label,
+.dist-section-label {
+    display: inline-block;
+    color: #1769aa;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+}
+
+.dist-hero h1 {
+    color: #15395f;
+    font-size: clamp(32px, 4vw, 49px);
+    line-height: 1.2;
+    font-weight: 800;
+    margin-bottom: 22px;
+}
+
+.dist-hero h1 span,
+.dist-partnership h2 span {
+    color: #1976c9;
+}
+
+.dist-hero p {
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 530px;
+}
+
+.dist-hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+.btn-dist-primary,
+.btn-dist-outline,
+.btn-dist-white {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 22px;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.btn-dist-primary {
+    background: #1769aa;
+    color: white;
+}
+
+.btn-dist-primary:hover {
+    background: #104c80;
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-dist-outline {
+    border: 1px solid #1769aa;
+    color: #1769aa;
+}
+
+.btn-dist-outline:hover {
+    background: #1769aa;
+    color: white;
+}
+
+.dist-trust {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 25px;
+    color: #52677d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.dist-trust i {
+    color: #16a36a;
+    font-size: 18px;
+}
+
+.dist-hero-image {
+    position: relative;
+    padding: 10px;
+}
+
+.dist-hero-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 22px;
+    display: block;
+    box-shadow: 0 15px 35px rgba(20, 45, 80, .14);
+}
+
+.dist-floating-card {
+    position: absolute;
+    bottom: 30px;
+    left: -15px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px 19px;
+    background: white;
+    border-radius: 13px;
+    box-shadow: 0 8px 25px rgba(20, 45, 80, .13);
+    max-width: calc(100% - 20px);
+}
+
+.dist-floating-icon {
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #eaf2ff;
+    color: #1769aa;
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.dist-floating-card strong {
+    display: block;
+    color: #183b61;
+    font-size: 14px;
+}
+
+.dist-floating-card small {
+    color: #718096;
+    font-size: 11px;
+}
+
+/* ==============================
+   INTRODUCTION
+============================== */
+.dist-intro {
+    padding: 80px 0;
+    background: #fff;
+}
+
+.dist-intro h2,
+.dist-benefits h2 {
+    color: #17395f;
+    font-size: clamp(26px, 3vw, 35px);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.dist-section-description {
+    color: #718096;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+.dist-info-card {
+    height: 100%;
+    padding: 30px 25px;
+    background: white;
+    border: 1px solid #e8edf4;
+    border-radius: 16px;
+    box-shadow: 0 5px 22px rgba(20, 45, 80, .05);
+    text-align: left;
+    transition: .3s ease;
+}
+
+.dist-info-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(20, 45, 80, .10);
+}
+
+.dist-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 13px;
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.dist-icon.blue {
+    background: #eaf2ff;
+    color: #1769aa;
+}
+
+.dist-icon.green {
+    background: #e8f8ef;
+    color: #15945c;
+}
+
+.dist-icon.purple {
+    background: #f1eaff;
+    color: #7952bd;
+}
+
+.dist-info-card h4 {
+    color: #17395f;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.dist-info-card p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+.dist-info-card a {
+    color: #1769aa;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+/* ==============================
+   PARTNERSHIP
+============================== */
+.dist-partnership {
+    padding: 80px 0;
+    background: #f5f8fc;
+}
+
+.dist-partnership-image img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(20, 45, 80, .12);
+}
+
+.dist-partnership h2 {
+    color: #17395f;
+    font-size: clamp(27px, 3vw, 38px);
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 20px;
+}
+
+.dist-partnership p {
+    color: #718096;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.dist-benefit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 25px 0 30px;
+}
+
+.dist-benefit-list div {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    color: #52677d;
+    font-size: 14px;
+}
+
+.dist-benefit-list i {
+    color: #16a36a;
+    font-size: 17px;
+    flex-shrink: 0;
+}
+
+/* ==============================
+   BENEFITS
+============================== */
+.dist-benefits {
+    padding: 80px 0;
+    background: white;
+}
+
+.dist-benefit-card {
+    height: 100%;
+    padding: 25px 15px;
+    text-align: center;
+    border: 1px solid #e8edf4;
+    border-radius: 15px;
+    background: white;
+    transition: .3s ease;
+}
+
+.dist-benefit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(20, 45, 80, .09);
+}
+
+.dist-benefit-card > i {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 53px;
+    height: 53px;
+    background: #eaf2ff;
+    color: #1769aa;
+    border-radius: 13px;
+    font-size: 24px;
+    margin-bottom: 16px;
+}
+
+.dist-benefit-card h5 {
+    color: #17395f;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.dist-benefit-card p {
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.7;
+    margin-bottom: 0;
+}
+
+/* ==============================
+   CTA
+============================== */
+.dist-cta {
+    padding: 75px 0;
+    background: linear-gradient(135deg, #10375f, #1769aa);
+    text-align: center;
+}
+
+.dist-cta-content > span {
+    color: #b9d9f5;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.dist-cta h2 {
+    max-width: 750px;
+    margin: 16px auto;
+    color: white;
+    font-size: clamp(27px, 4vw, 39px);
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.dist-cta p {
+    max-width: 600px;
+    margin: 0 auto 27px;
+    color: #e0ebf7;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.btn-dist-white {
+    background: white;
+    color: #1769aa;
+}
+
+.btn-dist-white:hover {
+    background: #eaf2ff;
+    color: #104c80;
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   TABLET
+============================== */
+@media (max-width: 991px) {
+    .dist-hero,
+    .dist-intro,
+    .dist-partnership,
+    .dist-benefits {
+        padding: 60px 0;
+    }
+
+    .dist-hero-image img {
+        height: 350px;
+    }
+
+    .dist-floating-card {
+        left: 5px;
+    }
+
+    .dist-partnership-image img {
+        height: 350px;
+    }
+}
+
+/* ==============================
+   MOBILE
+============================== */
+@media (max-width: 767px) {
+    .dist-hero {
+        padding: 45px 0;
+    }
+
+    .dist-hero h1 {
+        font-size: 32px;
+    }
+
+    .dist-hero p {
+        font-size: 14px;
+    }
+
+    .dist-hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dist-hero-buttons a {
+        width: 100%;
+    }
+
+    .dist-trust {
+        align-items: flex-start;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .dist-hero-image {
+        margin-top: 15px;
+        padding: 5px;
+    }
+
+    .dist-hero-image img {
+        height: 280px;
+        border-radius: 16px;
+    }
+
+    .dist-floating-card {
+        bottom: 18px;
+        left: 12px;
+        padding: 12px;
+    }
+
+    .dist-intro,
+    .dist-partnership,
+    .dist-benefits {
+        padding: 50px 0;
+    }
+
+    .dist-intro h2,
+    .dist-benefits h2 {
+        font-size: 27px;
+    }
+
+    .dist-info-card {
+        padding: 25px 20px;
+    }
+
+    .dist-partnership-image img {
+        height: 280px;
+        border-radius: 16px;
+    }
+
+    .dist-partnership h2 {
+        font-size: 29px;
+    }
+
+    .dist-benefit-card {
+        padding: 20px 10px;
+    }
+
+    .dist-benefit-card h5 {
+        font-size: 13px;
+    }
+
+    .dist-benefit-card p {
+        font-size: 11px;
+    }
+
+    .dist-cta {
+        padding: 50px 15px;
+    }
+
+    .btn-dist-white {
+        width: 100%;
+        max-width: 340px;
+    }
+}
+
+/* ==============================
+   SMALL MOBILE
+============================== */
+@media (max-width: 400px) {
+    .dist-hero h1 {
+        font-size: 28px;
+    }
+
+    .dist-hero-image img {
+        height: 235px;
+    }
+
+    .dist-floating-card strong {
+        font-size: 12px;
+    }
+
+    .dist-floating-card small {
+        font-size: 10px;
+    }
+
+    .dist-partnership h2 {
+        font-size: 26px;
+    }
+
+    .dist-benefit-card h5 {
+        font-size: 12px;
+    }
+
+    .dist-benefit-card > i {
+        width: 45px;
+        height: 45px;
+        font-size: 21px;
+    }
+}
+</style>
+
+<!-- HERO SECTION -->
+<section class="dist-hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <span class="dist-label">
+                    <i class="bi bi-globe2"></i> OUR DISTRIBUTOR NETWORK
+                </span>
+
+                <h1>
+                    Growing Together for a
+                    <span>Healthier Tomorrow.</span>
+                </h1>
+
+                <p>
+                    Discover business information, explore our pharmaceutical
+                    products and build meaningful connections with Albert David.
+                </p>
+
+                <div class="dist-hero-buttons">
+                    <a href="#connect" class="btn-dist-primary">
+                        Connect With Us <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                    <a href="{% url 'products' %}" class="btn-dist-outline">
+                        Explore Products
+                    </a>
+                </div>
+
+                <div class="dist-trust">
+                    <i class="bi bi-patch-check-fill"></i>
+                    Reliable Information. Better Business Connections.
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="dist-hero-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1100&q=85"
+                        alt="Healthcare professionals">
+
+                    <div class="dist-floating-card">
+                        <div class="dist-floating-icon">
+                            <i class="bi bi-buildings"></i>
+                        </div>
+                        <div>
+                            <strong>Business Connectivity</strong>
+                            <small>Building stronger partnerships</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- INTRODUCTION -->
+<section class="dist-intro">
+    <div class="container text-center">
+
+        <span class="dist-section-label">DISTRIBUTOR INFORMATION</span>
+
+        <h2>Everything You Need in One Place</h2>
+
+        <p class="dist-section-description">
+            Access important pharmaceutical and business information
+            through a simple and convenient digital platform.
+        </p>
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-12 col-md-4">
+                <div class="dist-info-card">
+                    <div class="dist-icon blue">
+                        <i class="bi bi-capsule"></i>
+                    </div>
+                    <h4>Product Information</h4>
+                    <p>
+                        Explore our pharmaceutical product categories,
+                        descriptions and available information.
+                    </p>
+                    <a href="{% url 'products' %}">
+                        Explore Products <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="dist-info-card">
+                    <div class="dist-icon green">
+                        <i class="bi bi-building"></i>
+                    </div>
+                    <h4>Business Information</h4>
+                    <p>
+                        Access company-related information and learn
+                        more about our business activities.
+                    </p>
+                    <a href="{% url 'about' %}">
+                        About Company <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="dist-info-card">
+                    <div class="dist-icon purple">
+                        <i class="bi bi-chat-square-text"></i>
+                    </div>
+                    <h4>Business Enquiries</h4>
+                    <p>
+                        Contact our team to share your business
+                        requirements and enquiries.
+                    </p>
+                    <a href="#connect">
+                        Contact Us <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- PARTNERSHIP -->
+<section class="dist-partnership">
+    <div class="container">
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+                <div class="dist-partnership-image">
+                    <img
+                        src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=1000&q=85"
+                        alt="Healthcare and pharmaceutical environment">
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <span class="dist-section-label">BUILDING CONNECTIONS</span>
+
+                <h2>
+                    Strong Connections.
+                    <span>Shared Growth.</span>
+                </h2>
+
+                <p>
+                    At Albert David PIMS, we aim to make pharmaceutical
+                    information easily accessible and support effective
+                    communication between the company and its business network.
+                </p>
+
+                <div class="dist-benefit-list">
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Convenient access to product information</span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Simple business enquiry communication</span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Centralized digital information</span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-check-circle-fill"></i>
+                        <span>Easy navigation and responsive access</span>
+                    </div>
+
+                </div>
+
+                <a href="{% url 'about' %}" class="btn-dist-primary">
+                    Know More About Us <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- BENEFITS -->
+<section class="dist-benefits">
+    <div class="container">
+
+        <div class="text-center">
+            <span class="dist-section-label">WHY USE OUR PLATFORM?</span>
+            <h2>A Smarter Way to Stay Connected</h2>
+        </div>
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-6 col-md-3">
+                <div class="dist-benefit-card">
+                    <i class="bi bi-diagram-3"></i>
+                    <h5>Centralized Access</h5>
+                    <p>Important information in one place.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="dist-benefit-card">
+                    <i class="bi bi-chat-dots"></i>
+                    <h5>Easy Communication</h5>
+                    <p>A convenient way to submit enquiries.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="dist-benefit-card">
+                    <i class="bi bi-search"></i>
+                    <h5>Product Discovery</h5>
+                    <p>Browse pharmaceutical product details.</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="dist-benefit-card">
+                    <i class="bi bi-laptop"></i>
+                    <h5>Digital Convenience</h5>
+                    <p>Access information across devices.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="dist-cta" id="connect">
+    <div class="container">
+        <div class="dist-cta-content">
+            <span>LET'S CONNECT</span>
+
+            <h2>Interested in Connecting With Albert David?</h2>
+
+            <p>
+                Have a business enquiry or need more information?
+                Get in touch with our team.
+            </p>
+
+            <a href="{% url 'distributor_enquiry' %}" class="btn-dist-white">
+                Submit Business Enquiry <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

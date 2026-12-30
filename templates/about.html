@@ -1,0 +1,402 @@
+
+{% extends 'base.html' %}
+
+{% block title %}About Us | Albert David PIMS{% endblock %}
+
+{% block content %}
+
+<style>
+/* ABOUT HERO */
+.about-hero {
+    padding: 70px 15px;
+    background: linear-gradient(135deg, #f1f7fc, #e8f1fb);
+}
+
+.about-hero h1 {
+    color: #17395f;
+    font-size: clamp(30px, 5vw, 45px);
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.about-hero p {
+    max-width: 700px;
+    margin: auto;
+    color: #667085;
+    line-height: 1.8;
+}
+
+/* WHO WE ARE */
+.about-description {
+    color: #667085;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.about-image-box {
+    background: linear-gradient(135deg, #0d3155, #1769aa);
+    color: white;
+    padding: 65px 25px;
+    border-radius: 22px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(13,49,85,.13);
+}
+
+.about-symbol {
+    font-size: 75px;
+    margin-bottom: 15px;
+}
+
+.about-image-box h3 {
+    font-weight: 800;
+}
+
+.about-image-box p {
+    font-size: 15px;
+}
+
+.about-image-box span {
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* VALUES */
+.about-values {
+    background: #f5f8fc;
+}
+
+.about-value-card {
+    background: white;
+    padding: 35px 25px;
+    border-radius: 18px;
+    box-shadow: 0 5px 22px rgba(0,0,0,.05);
+    transition: .3s;
+}
+
+.about-value-card:hover,
+.about-feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.09);
+}
+
+.value-icon {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.about-value-card h4 {
+    color: #17395f;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.about-value-card p,
+.about-feature-card p {
+    color: #667085;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* FEATURES */
+.about-feature-card {
+    height: 100%;
+    background: #fff;
+    padding: 28px 18px;
+    border: 1px solid #e8edf4;
+    border-radius: 16px;
+    transition: .3s;
+}
+
+.about-feature-card h5 {
+    color: #17395f;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+/* CTA */
+.about-cta {
+    padding: 55px 25px;
+    background: linear-gradient(135deg, #0d3155, #1769aa);
+    color: white;
+    border-radius: 22px;
+}
+
+.about-cta h2 {
+    font-weight: 800;
+}
+
+.about-cta p {
+    color: #e3edf8;
+    line-height: 1.8;
+}
+
+/* TABLET */
+@media (max-width: 991px) {
+    .about-hero {
+        padding: 55px 15px;
+    }
+
+    .about-image-box {
+        max-width: 600px;
+        margin: auto;
+    }
+
+    .about-value-card {
+        padding: 28px 20px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 767px) {
+    .about-hero {
+        padding: 42px 15px;
+    }
+
+    .about-hero h1 {
+        font-size: 29px;
+    }
+
+    .about-hero p {
+        font-size: 14px;
+    }
+
+    .about-description {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .about-image-box {
+        padding: 40px 18px;
+        border-radius: 18px;
+    }
+
+    .about-symbol {
+        font-size: 55px;
+    }
+
+    .about-image-box h3 {
+        font-size: 23px;
+    }
+
+    .about-image-box p {
+        font-size: 13px;
+    }
+
+    .about-image-box span {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .about-value-card {
+        padding: 28px 22px;
+    }
+
+    .about-feature-card {
+        padding: 25px 18px;
+    }
+
+    .about-cta {
+        padding: 40px 18px;
+        border-radius: 18px;
+    }
+
+    .about-cta h2 {
+        font-size: 25px;
+    }
+
+    .about-cta p {
+        font-size: 14px;
+    }
+
+    .section-heading {
+        font-size: 25px;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 400px) {
+    .about-hero h1 {
+        font-size: 25px;
+    }
+
+    .small-heading,
+    .hero-tag {
+        font-size: 11px;
+    }
+
+    .about-symbol {
+        font-size: 48px;
+    }
+
+    .about-image-box span {
+        font-size: 8px;
+    }
+}
+</style>
+
+<!-- ABOUT HERO SECTION -->
+<section class="about-hero">
+    <div class="container text-center">
+        <span class="hero-tag">ABOUT OUR PLATFORM</span>
+        <h1>About Albert David PIMS</h1>
+        <p>
+            Connecting pharmaceutical information, healthcare services
+            and company information through one digital platform.
+        </p>
+    </div>
+</section>
+
+<!-- WHO WE ARE SECTION -->
+<section class="container my-5">
+    <div class="row align-items-center g-5">
+
+        <div class="col-lg-6">
+            <span class="small-heading">WHO WE ARE</span>
+
+            <h2 class="section-heading">
+                A Smarter Way to Access Pharmaceutical Information
+            </h2>
+
+            <p class="about-description">
+                Albert David PIMS is a web-based Pharmaceutical
+                Information and Management System developed using
+                Python and Django.
+            </p>
+
+            <p class="about-description">
+                The platform provides a centralized environment
+                to explore company information, healthcare services
+                and important company activities through a
+                user-friendly and responsive website.
+            </p>
+
+            <a href="{% url 'services' %}" class="btn btn-primary mt-3">
+                Explore Services →
+            </a>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="about-image-box">
+                <div class="about-symbol">✚</div>
+                <h3>Albert David</h3>
+                <p>Pharmaceutical Information & Management System</p>
+                <span>HEALTHCARE • INFORMATION • SERVICES</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- MISSION VISION PLATFORM -->
+<section class="about-values py-5">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="small-heading">OUR PURPOSE</span>
+            <h2 class="section-heading">Our Mission, Vision & Platform</h2>
+            <p class="text-muted">
+                Our focus is on organized information and better communication.
+            </p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="about-value-card h-100">
+                    <div class="value-icon">🎯</div>
+                    <h4>Our Mission</h4>
+                    <p>
+                        To provide accessible and organized
+                        pharmaceutical and healthcare information
+                        through a user-friendly digital platform.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="about-value-card h-100">
+                    <div class="value-icon">🌐</div>
+                    <h4>Our Vision</h4>
+                    <p>
+                        To create a modern digital platform that
+                        makes company information easily accessible
+                        to visitors.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="about-value-card h-100">
+                    <div class="value-icon">💡</div>
+                    <h4>Our Platform</h4>
+                    <p>
+                        To offer a responsive and organized website
+                        with clear navigation and useful company
+                        information.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- KEY FEATURES -->
+<section class="container my-5">
+    <div class="text-center mb-5">
+        <span class="small-heading">WHAT WE PROVIDE</span>
+        <h2 class="section-heading">Our Key Features</h2>
+    </div>
+
+    <div class="row g-4 text-center">
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="about-feature-card">
+                <div class="value-icon">💊</div>
+                <h5>Company Information</h5>
+                <p>Access important company-related information.</p>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="about-feature-card">
+                <div class="value-icon">❤️</div>
+                <h5>Healthcare Services</h5>
+                <p>Explore healthcare and pharmaceutical services.</p>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="about-feature-card">
+                <div class="value-icon">📱</div>
+                <h5>Responsive Design</h5>
+                <p>Access the website on desktop, tablet and mobile.</p>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="about-feature-card">
+                <div class="value-icon">⚙️</div>
+                <h5>Easy Navigation</h5>
+                <p>Explore website sections through simple navigation.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CALL TO ACTION -->
+<section class="container my-5">
+    <div class="about-cta text-center">
+        <h2>Explore Albert David PIMS</h2>
+        <p>
+            Discover company information and explore
+            our healthcare services.
+        </p>
+        <a href="{% url 'services' %}" class="btn btn-light">
+            Explore Our Services →
+        </a>
+    </div>
+</section>
+
+{% endblock %}

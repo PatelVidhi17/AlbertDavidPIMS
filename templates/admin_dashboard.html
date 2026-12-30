@@ -1,0 +1,619 @@
+
+{% extends 'admin_base.html' %}
+{% load static %}
+
+{% block title %}Dashboard | Albert David PIMS{% endblock %}
+
+{% block content %}
+
+<div class="pims-dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="pims-sidebar">
+
+        <div class="pims-brand">
+            <div class="brand-icon">
+                <i class="bi bi-heart-pulse-fill"></i>
+            </div>
+            <div>
+                <h5>ALBERT DAVID</h5>
+                <small>PIMS ADMIN</small>
+            </div>
+        </div>
+
+        <p class="sidebar-label">MAIN MENU</p>
+
+        <a href="{% url 'admin_dashboard' %}" class="side-link active">
+            <i class="bi bi-grid"></i> Dashboard
+        </a>
+
+        <a href="{% url 'manage_products' %}" class="side-link">
+            <i class="bi bi-capsule"></i> Products
+        </a>
+
+        <a href="{% url 'manage_customer_enquiries' %}" class="side-link">
+            <i class="bi bi-people"></i> Customers
+        </a>
+
+        <a href="{% url 'manage_distributor_enquiries' %}" class="side-link">
+            <i class="bi bi-building"></i> Distributors
+        </a>
+
+        <p class="sidebar-label">MANAGEMENT</p>
+
+        <a href="/admin/" class="side-link">
+            <i class="bi bi-gear"></i> Django Admin
+        </a>
+
+        <a href="{% url 'home' %}" class="side-link">
+            <i class="bi bi-globe"></i> Visit Website
+        </a>
+
+        <div class="sidebar-bottom">
+            <i class="bi bi-shield-check"></i>
+            <div>
+                <strong>Secure Admin</strong>
+                <small>Management Panel</small>
+            </div>
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="pims-main">
+
+        <!-- TOP HEADER -->
+        <div class="pims-topbar">
+
+            <form method="GET"
+                  action="{% url 'admin_search' %}"
+                  class="topbar-search">
+
+                <i class="bi bi-search"></i>
+
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search products, customers, distributors..."
+                    required
+                >
+
+                <button type="submit" class="search-submit">
+                    Search
+                </button>
+
+            </form>
+
+            <div class="topbar-right">
+
+                <!-- NOTIFICATION -->
+                <a href="{% url 'manage_distributor_enquiries' %}"
+                   class="notification-icon"
+                   title="Distributor enquiries">
+
+                    <i class="bi bi-bell"></i>
+
+                    {% if pending_distributor_enquiries > 0 %}
+                        <span class="notification-dot"></span>
+                    {% endif %}
+
+                </a>
+
+                <!-- ADMIN PROFILE -->
+                <div class="admin-profile">
+
+                    <div class="profile-icon">
+                        <i class="bi bi-person-fill"></i>
+                    </div>
+
+                    <div class="profile-info">
+                        <strong>{{ request.user.username }}</strong>
+                        <small>Administrator</small>
+                    </div>
+
+                    <form method="POST" action="{% url 'admin_logout' %}">
+                        {% csrf_token %}
+
+                        <button type="submit" class="admin-logout-btn">
+                            <i class="bi bi-box-arrow-right"></i>
+                            Logout
+                        </button>
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- WELCOME BANNER -->
+        <section class="pims-welcome">
+
+            <div>
+                <span>ADMINISTRATION OVERVIEW</span>
+
+                <h2>Welcome to Albert David PIMS</h2>
+
+                <p>
+                    Manage products, customers and distributor enquiries efficiently.
+                </p>
+            </div>
+
+            <i class="bi bi-hospital"></i>
+
+        </section>
+
+
+        <!-- QUICK ACTIONS -->
+        <h5 class="content-heading">Quick Actions</h5>
+
+        <div class="pims-quick-actions">
+
+            <!-- MANAGE PRODUCTS -->
+            <a href="{% url 'manage_products' %}" class="quick-box">
+
+                <div class="quick-icon quick-blue">
+                    <i class="bi bi-box-seam"></i>
+                </div>
+
+                <div class="quick-content">
+                    <h6>Manage Products</h6>
+                    <p>View and update products</p>
+                </div>
+
+                <i class="bi bi-arrow-right quick-arrow"></i>
+
+            </a>
+
+
+            <!-- ADD PRODUCT -->
+            <a href="{% url 'add_product' %}" class="quick-box">
+
+                <div class="quick-icon quick-green">
+                    <i class="bi bi-plus-circle"></i>
+                </div>
+
+                <div class="quick-content">
+                    <h6>Add Product</h6>
+                    <p>Add a new product</p>
+                </div>
+
+                <i class="bi bi-arrow-right quick-arrow"></i>
+
+            </a>
+
+
+            <!-- CUSTOMER ENQUIRIES -->
+            <a href="{% url 'manage_customer_enquiries' %}" class="quick-box">
+
+                <div class="quick-icon quick-purple">
+                    <i class="bi bi-people"></i>
+                </div>
+
+                <div class="quick-content">
+                    <h6>Customer Enquiries</h6>
+                    <p>Manage customer requests</p>
+                </div>
+
+                <i class="bi bi-arrow-right quick-arrow"></i>
+
+            </a>
+
+
+            <!-- DISTRIBUTOR ENQUIRIES -->
+            <a href="{% url 'manage_distributor_enquiries' %}" class="quick-box">
+
+                <div class="quick-icon quick-orange">
+                    <i class="bi bi-buildings"></i>
+                </div>
+
+                <div class="quick-content">
+                    <h6>Distributor Enquiries</h6>
+                    <p>Manage business requests</p>
+                </div>
+
+                <i class="bi bi-arrow-right quick-arrow"></i>
+
+            </a>
+
+        </div>
+
+
+        <!-- STATISTICS -->
+        <h5 class="content-heading">Overview Statistics</h5>
+
+        <div class="pims-stats">
+
+            <div class="pims-stat">
+                <div class="stat-icon stat-blue">
+                    <i class="bi bi-capsule"></i>
+                </div>
+                <span>Total Products</span>
+                <h2>{{ total_products }}</h2>
+                <small>Product catalogue</small>
+            </div>
+
+            <div class="pims-stat">
+                <div class="stat-icon stat-green">
+                    <i class="bi bi-people"></i>
+                </div>
+                <span>Customer Enquiries</span>
+                <h2>{{ total_customer_enquiries }}</h2>
+                <small>Customer submissions</small>
+            </div>
+
+            <div class="pims-stat">
+                <div class="stat-icon stat-purple">
+                    <i class="bi bi-building"></i>
+                </div>
+                <span>Distributor Enquiries</span>
+                <h2>{{ total_distributor_enquiries }}</h2>
+                <small>Business submissions</small>
+            </div>
+
+            <div class="pims-stat">
+                <div class="stat-icon stat-orange">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+                <span>Pending Customer</span>
+                <h2>{{ pending_customer_enquiries }}</h2>
+                <small>Awaiting review</small>
+            </div>
+
+        </div>
+
+
+        <!-- PENDING DISTRIBUTOR SUMMARY -->
+        <div class="pending-summary">
+
+            <div class="stat-icon stat-red">
+                <i class="bi bi-hourglass-split"></i>
+            </div>
+
+            <div>
+                <span>Pending Distributor Enquiries</span>
+                <h3>{{ pending_distributor_enquiries }}</h3>
+            </div>
+
+            <a href="{% url 'manage_distributor_enquiries' %}">
+                Review Enquiries
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+        <!-- RECENT PRODUCTS -->
+        <div class="pims-table-section">
+
+            <div class="table-title">
+                <div>
+                    <h5>Recent Products</h5>
+                    <p>Latest products added to the catalogue</p>
+                </div>
+
+                <a href="{% url 'manage_products' %}">
+                    View All
+                </a>
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table pims-table">
+
+                    <thead>
+                        <tr>
+                            <th>Product Name</th>
+                            <th>Category</th>
+                            <th>Dosage Form</th>
+                            <th>Status</th>
+                            <th>Date Added</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for product in recent_products %}
+
+                        <tr>
+                            <td>
+                                <strong>{{ product.name }}</strong>
+                            </td>
+
+                            <td>{{ product.category }}</td>
+
+                            <td>{{ product.dosage_form|default:"Not specified" }}</td>
+
+                            <td>
+                                {% if product.is_active %}
+                                    <span class="status-badge status-approved">Active</span>
+                                {% else %}
+                                    <span class="status-badge status-rejected">Inactive</span>
+                                {% endif %}
+                            </td>
+
+                            <td>{{ product.created_at|date:"d M Y" }}</td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="5" class="text-center">
+                                No products available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- PRODUCT CATEGORY SUMMARY -->
+        <div class="pims-table-section category-summary-section">
+
+            <div class="table-title">
+                <div>
+                    <h5>Product Category Summary</h5>
+                    <p>Products grouped by category</p>
+                </div>
+
+                <span class="activity-count">
+                    {{ product_categories|length }} Categories
+                </span>
+            </div>
+
+            <div class="category-summary-list">
+
+                {% for item in product_categories %}
+
+                <div class="category-summary-item">
+
+                    <div class="category-info">
+                        <div class="category-icon">
+                            <i class="bi bi-capsule"></i>
+                        </div>
+
+                        <strong>{{ item.category }}</strong>
+                    </div>
+
+                    <span class="category-count">
+                        {{ item.total }} Products
+                    </span>
+
+                </div>
+
+                {% empty %}
+
+                <p class="text-center text-muted py-4 mb-0">
+                    No product categories available.
+                </p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+
+        <!-- ENQUIRY STATUS SUMMARY -->
+        <div class="pims-table-section enquiry-status-section">
+
+            <div class="table-title">
+                <div>
+                    <h5>Enquiry Status Summary</h5>
+                    <p>Overall customer and distributor enquiry status</p>
+                </div>
+            </div>
+
+            <div class="enquiry-status-grid">
+
+                <div class="enquiry-status-card">
+                    <div class="enquiry-status-icon status-pending-icon">
+                        <i class="bi bi-hourglass-split"></i>
+                    </div>
+                    <div>
+                        <span>Pending</span>
+                        <h3>{{ pending_total }}</h3>
+                    </div>
+                </div>
+
+                <div class="enquiry-status-card">
+                    <div class="enquiry-status-icon status-reviewed-icon">
+                        <i class="bi bi-eye"></i>
+                    </div>
+                    <div>
+                        <span>Reviewed</span>
+                        <h3>{{ reviewed_total }}</h3>
+                    </div>
+                </div>
+
+                <div class="enquiry-status-card">
+                    <div class="enquiry-status-icon status-approved-icon">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+                    <div>
+                        <span>Approved</span>
+                        <h3>{{ approved_total }}</h3>
+                    </div>
+                </div>
+
+                <div class="enquiry-status-card">
+                    <div class="enquiry-status-icon status-resolved-icon">
+                        <i class="bi bi-check2-all"></i>
+                    </div>
+                    <div>
+                        <span>Resolved</span>
+                        <h3>{{ resolved_total }}</h3>
+                    </div>
+                </div>
+
+                <div class="enquiry-status-card">
+                    <div class="enquiry-status-icon status-rejected-icon">
+                        <i class="bi bi-x-circle"></i>
+                    </div>
+                    <div>
+                        <span>Rejected</span>
+                        <h3>{{ rejected_total }}</h3>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+
+        <!-- RECENT CUSTOMER ENQUIRIES -->
+        <div class="pims-table-section">
+
+            <div class="table-title">
+                <div>
+                    <h5>Recent Customer Enquiries</h5>
+                    <p>Latest customer requests received</p>
+                </div>
+
+                <a href="{% url 'manage_customer_enquiries' %}">
+                    View All
+                </a>
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table pims-table">
+
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Email</th>
+                            <th>Product</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for enquiry in recent_customer_enquiries %}
+
+                        <tr>
+                            <td>
+                                <strong>{{ enquiry.customer_name }}</strong>
+                            </td>
+
+                            <td>{{ enquiry.email }}</td>
+                            <td>{{ enquiry.product }}</td>
+
+                            <td>
+                                <span class="status-badge status-{{ enquiry.status|lower }}">
+                                    {{ enquiry.status }}
+                                </span>
+                            </td>
+
+                            <td>{{ enquiry.created_at|date:"d M Y" }}</td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="5" class="text-center">
+                                No enquiries available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- RECENT DISTRIBUTOR ENQUIRIES -->
+        <div class="pims-table-section">
+
+            <div class="table-title">
+                <div>
+                    <h5>Recent Distributor Enquiries</h5>
+                    <p>Latest distributor partnership requests</p>
+                </div>
+
+                <a href="{% url 'manage_distributor_enquiries' %}">
+                    View All
+                </a>
+            </div>
+
+            <div class="table-responsive">
+
+                <table class="table pims-table">
+
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th>Contact Person</th>
+                            <th>Email</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for enquiry in recent_distributor_enquiries %}
+
+                        <tr>
+                            <td>
+                                <strong>{{ enquiry.company_name }}</strong>
+                            </td>
+
+                            <td>{{ enquiry.contact_person }}</td>
+                            <td>{{ enquiry.email }}</td>
+
+                            <td>
+                                <span class="status-badge status-{{ enquiry.status|lower }}">
+                                    {{ enquiry.status }}
+                                </span>
+                            </td>
+
+                            <td>{{ enquiry.created_at|date:"d M Y" }}</td>
+                        </tr>
+
+                        {% empty %}
+
+                        <tr>
+                            <td colspan="5" class="text-center">
+                                No enquiries available.
+                            </td>
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <footer class="pims-footer">
+            © Albert David PIMS | Administration Dashboard
+        </footer>
+
+    </main>
+
+</div>
+
+{% endblock %}

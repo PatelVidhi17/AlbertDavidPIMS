@@ -1,0 +1,356 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Contact Us | Albert David PIMS{% endblock %}
+
+{% block content %}
+
+<style>
+.contact-hero {
+    padding: 70px 15px;
+    background: linear-gradient(135deg, #edf5fc, #e4effb);
+    text-align: center;
+}
+
+.contact-hero span {
+    display: inline-block;
+    color: #1769aa;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.contact-hero h1 {
+    color: #17395f;
+    font-size: clamp(32px, 5vw, 45px);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.contact-hero p {
+    max-width: 680px;
+    margin: auto;
+    color: #667085;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.contact-section {
+    padding: 75px 0;
+    background: #f8fafc;
+}
+
+.contact-info,
+.contact-form-box {
+    height: 100%;
+    padding: 38px;
+    background: #fff;
+    border: 1px solid #e8edf4;
+    border-radius: 18px;
+    box-shadow: 0 7px 25px rgba(20, 45, 80, .06);
+}
+
+.contact-info h2,
+.contact-form-box h2 {
+    color: #17395f;
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 12px;
+}
+
+.contact-info > p,
+.contact-form-box > p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.contact-item > i {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #eaf2ff;
+    color: #1769aa;
+    font-size: 21px;
+}
+
+.contact-item h5 {
+    color: #17395f;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.contact-item p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 0;
+    overflow-wrap: anywhere;
+}
+
+.contact-item a {
+    color: #1769aa;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.contact-item a:hover {
+    text-decoration: underline;
+}
+
+.btn-contact {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 22px;
+    background: #1769aa;
+    color: #fff;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s ease;
+    margin-top: 25px;
+}
+
+.btn-contact:hover {
+    background: #104c80;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.contact-form-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(145deg, #ffffff, #f1f7fd);
+}
+
+.contact-form-box > p {
+    margin-bottom: 25px;
+}
+
+.contact-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 28px;
+    padding: 16px;
+    background: #eaf3fc;
+    border-radius: 10px;
+    color: #52677d;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.contact-note i {
+    color: #1769aa;
+    font-size: 18px;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+@media (max-width: 991px) {
+    .contact-hero {
+        padding: 55px 15px;
+    }
+
+    .contact-section {
+        padding: 55px 0;
+    }
+
+    .contact-info,
+    .contact-form-box {
+        padding: 30px;
+    }
+}
+
+@media (max-width: 767px) {
+    .contact-hero {
+        padding: 42px 15px;
+    }
+
+    .contact-hero h1 {
+        font-size: 32px;
+    }
+
+    .contact-hero p {
+        font-size: 13px;
+    }
+
+    .contact-section {
+        padding: 40px 0;
+    }
+
+    .contact-info,
+    .contact-form-box {
+        padding: 25px 20px;
+        border-radius: 15px;
+    }
+
+    .contact-info h2,
+    .contact-form-box h2 {
+        font-size: 23px;
+    }
+
+    .contact-item {
+        gap: 12px;
+        padding: 15px 0;
+    }
+
+    .contact-item > i {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .btn-contact {
+        width: 100%;
+        text-align: center;
+        padding: 13px 15px;
+        font-size: 13px;
+    }
+
+    .contact-note {
+        font-size: 12px;
+        padding: 13px;
+    }
+}
+
+@media (max-width: 400px) {
+    .contact-hero h1 {
+        font-size: 28px;
+    }
+
+    .contact-info,
+    .contact-form-box {
+        padding: 22px 17px;
+    }
+
+    .contact-item h5 {
+        font-size: 14px;
+    }
+
+    .contact-item p {
+        font-size: 12px;
+    }
+}
+</style>
+
+<!-- CONTACT HERO -->
+<section class="contact-hero">
+    <div class="container text-center">
+        <span>WE ARE HERE TO HELP</span>
+        <h1>Contact Us</h1>
+        <p>
+            Get in touch with Albert David Pharmaceuticals for
+            company information, healthcare services and support.
+        </p>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section class="contact-section">
+    <div class="container">
+        <div class="row g-4">
+
+            <!-- CONTACT INFORMATION -->
+            <div class="col-12 col-lg-5">
+                <div class="contact-info">
+
+                    <h2>Get In Touch</h2>
+                    <p>Connect with our team for information and assistance.</p>
+
+                    <div class="contact-item">
+                        <i class="bi bi-geo-alt"></i>
+                        <div>
+                            <h5>Office Address</h5>
+                            <p>Albert David Limited, Kolkata, West Bengal, India.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="bi bi-globe"></i>
+                        <div>
+                            <h5>Official Website</h5>
+                            <p>
+                                <a href="https://www.albertdavidindia.com/"
+                                   target="_blank" rel="noopener noreferrer">
+                                    www.albertdavidindia.com
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="bi bi-envelope"></i>
+                        <div>
+                            <h5>Email</h5>
+                            <p>Visit the official website for verified contact details.</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="bi bi-headset"></i>
+                        <div>
+                            <h5>Customer Support</h5>
+                            <p>For general information, contact our team.</p>
+                        </div>
+                    </div>
+
+                    <a href="https://www.albertdavidindia.com/"
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn-contact">
+                        Visit Official Website
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- COMPANY INFORMATION -->
+            <div class="col-12 col-lg-7">
+                <div class="contact-form-box">
+
+                    <h2>How Can We Help You?</h2>
+
+                    <p>
+                        Albert David PIMS provides a convenient platform
+                        to explore company information and healthcare
+                        services. Visit the official company website
+                        to learn more about the organisation.
+                    </p>
+
+                    <div class="contact-note">
+                        <i class="bi bi-info-circle"></i>
+                        <span>
+                            For verified company information and
+                            communication details, please visit
+                            the official Albert David website.
+                        </span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}

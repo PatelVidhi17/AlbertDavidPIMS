@@ -1,0 +1,111 @@
+
+{% extends 'admin_base.html' %}
+
+{% block title %}Search Results | Albert David PIMS{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-4 px-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2 class="fw-bold">Search Results</h2>
+            <p class="text-muted mb-0">
+                Search products, customers and distributors.
+            </p>
+        </div>
+        <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-primary">
+            Back to Dashboard
+        </a>
+    </div>
+
+    <form method="GET" action="{% url 'admin_search' %}" class="d-flex gap-2 mb-4">
+        <input
+            type="text"
+            name="q"
+            value="{{ query }}"
+            class="form-control"
+            placeholder="Search here..."
+            required
+        >
+        <button type="submit" class="btn btn-primary">
+            Search
+        </button>
+    </form>
+
+    {% if query %}
+
+        <h5 class="mb-4">
+            Results for: <strong>{{ query }}</strong>
+        </h5>
+
+        <!-- Products -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-white fw-bold">
+                Products ({{ products|length }})
+            </div>
+            <div class="card-body">
+                {% for product in products %}
+                    <div class="border-bottom py-2">
+                        <strong>{{ product.name }}</strong>
+                        <span class="text-muted"> — {{ product.category }}</span>
+                        <a href="/admin/products/product/{{ product.id }}/change/"
+                           class="btn btn-sm btn-outline-primary float-end">
+                            View
+                        </a>
+                    </div>
+                {% empty %}
+                    <p class="text-muted mb-0">No products found.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Customers -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-white fw-bold">
+                Customer Enquiries ({{ customers|length }})
+            </div>
+            <div class="card-body">
+                {% for customer in customers %}
+                    <div class="border-bottom py-2">
+                        <strong>{{ customer.customer_name }}</strong>
+                        <span class="text-muted"> — {{ customer.email }}</span>
+                        <a href="/admin/customers/customerenquiry/{{ customer.id }}/change/"
+                           class="btn btn-sm btn-outline-primary float-end">
+                            View
+                        </a>
+                    </div>
+                {% empty %}
+                    <p class="text-muted mb-0">No customer enquiries found.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- Distributors -->
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-white fw-bold">
+                Distributor Enquiries ({{ distributors|length }})
+            </div>
+            <div class="card-body">
+                {% for distributor in distributors %}
+                    <div class="border-bottom py-2">
+                        <strong>{{ distributor.company_name }}</strong>
+                        <span class="text-muted"> — {{ distributor.contact_person }}</span>
+                        <a href="/admin/distributors/distributorenquiry/{{ distributor.id }}/change/"
+                           class="btn btn-sm btn-outline-primary float-end">
+                            View
+                        </a>
+                    </div>
+                {% empty %}
+                    <p class="text-muted mb-0">No distributor enquiries found.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+    {% else %}
+        <p class="text-muted">Enter a keyword to search.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,149 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Customer Enquiry | Albert David PIMS{% endblock %}
+
+{% block content %}
+
+<!-- Hero -->
+<section class="ce-hero">
+    <div class="container">
+        <span>CUSTOMER SUPPORT</span>
+        <h1>Customer Enquiry</h1>
+        <p>We're here to help. Share your questions about our pharmaceutical products.</p>
+    </div>
+</section>
+
+<!-- Enquiry Section -->
+<section class="ce-section">
+    <div class="container">
+        <div class="row g-5">
+
+            <!-- Left Information -->
+            <div class="col-lg-4">
+                <div class="ce-info">
+                    <span class="ce-tag">WE VALUE YOUR ENQUIRY</span>
+
+                    <h2>How Can We Help You Today?</h2>
+
+                    <p>
+                        Have a question about our pharmaceutical products?
+                        Submit your enquiry using the form. Our team can
+                        review your request and respond using your contact details.
+                    </p>
+
+                    <div class="ce-info-item">
+                        <i class="bi bi-capsule"></i>
+                        <div>
+                            <h5>Product Information</h5>
+                            <p>Ask questions about our listed products.</p>
+                        </div>
+                    </div>
+
+                    <div class="ce-info-item">
+                        <i class="bi bi-envelope"></i>
+                        <div>
+                            <h5>Customer Enquiries</h5>
+                            <p>Share your questions and requirements.</p>
+                        </div>
+                    </div>
+
+                    <div class="ce-info-item">
+                        <i class="bi bi-headset"></i>
+                        <div>
+                            <h5>Customer Support</h5>
+                            <p>Submit your request through our platform.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Form -->
+            <div class="col-lg-8">
+                <div class="ce-form-card">
+
+                    <div class="ce-form-heading">
+                        <h3>Send Your Enquiry</h3>
+                        <p>Fill in the details below to submit your request.</p>
+                    </div>
+
+                    {% if messages %}
+                        {% for message in messages %}
+                            <div class="alert alert-success alert-dismissible fade show">
+                                {{ message }}
+                                <button type="button" class="btn-close"
+                                        data-bs-dismiss="alert"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+
+                    <form method="POST" action="{% url 'customer_enquiry' %}">
+                        {% csrf_token %}
+
+                        {% if form.errors %}
+                            <div class="alert alert-danger">
+                                Please correct the errors below.
+                            </div>
+                        {% endif %}
+
+                        <div class="row g-3">
+
+                            <div class="col-md-6">
+                                <label>Customer Name *</label>
+                                {{ form.customer_name }}
+                                {{ form.customer_name.errors }}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Email Address *</label>
+                                {{ form.email }}
+                                {{ form.email.errors }}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Phone Number *</label>
+                                {{ form.phone }}
+                                {{ form.phone.errors }}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label>Select Product *</label>
+                                {{ form.product }}
+                                {{ form.product.errors }}
+                            </div>
+
+                            <div class="col-12">
+                                <label>Enquiry Subject *</label>
+                                {{ form.subject }}
+                                {{ form.subject.errors }}
+                            </div>
+
+                            <div class="col-12">
+                                <label>Your Message *</label>
+                                {{ form.message }}
+                                {{ form.message.errors }}
+                            </div>
+
+                        </div>
+
+                        <button type="submit" class="ce-submit-btn">
+                            Submit Enquiry
+                            <i class="bi bi-arrow-right"></i>
+                        </button>
+
+                        <p class="ce-note">
+                            <i class="bi bi-shield-check"></i>
+                            Your information will be used to manage your enquiry.
+                        </p>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
